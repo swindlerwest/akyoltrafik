@@ -1,0 +1,107 @@
+/* Taslak ekleri: temel.css'e dokunmadan eklenen bölümler */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Teklif adımları */
+.steps{padding-block:clamp(22px,2.2cqw,38px) 0}
+.steps ol{list-style:none;margin:0;padding:0 0 clamp(18px,1.8cqw,30px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4cqw,44px);border-bottom:1px solid var(--rule)}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:var(--orange);color:var(--ink);font-weight:750;font-size:1rem}
+.steps strong{display:block;font-size:1.05rem;font-weight:720;letter-spacing:-.01em;color:var(--ink)}
+.steps span{display:block;margin-top:3px;color:var(--gray);font-size:.94rem;line-height:1.45;max-width:36ch}
+
+/* Şubeler bandı */
+.branches{padding-block:0 clamp(32px,3cqw,56px)}
+.branchgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.25cqw,22px)}
+.branch{display:flex;flex-direction:column;gap:8px;background:var(--mist);border-radius:7px;padding:clamp(20px,1.85cqw,34px)}
+.branch small{display:flex;align-items:center;gap:7px;color:var(--gray);font-size:.86rem;font-weight:600}
+.branch small .ico{width:17px;height:17px;color:var(--orange)}
+.branch h3{margin:0;font-size:clamp(1.15rem,1.35cqw,1.45rem);font-weight:740;letter-spacing:-.02em;color:var(--ink)}
+.branch h3 a{color:inherit;text-decoration:none}
+.branch p{margin:0;color:var(--gray);line-height:1.5;flex:1}
+.branch>a{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:8px;min-height:42px;padding:0 14px;border:1px solid #10192233;border-radius:6px;color:var(--ink);font-weight:660;text-decoration:none;transition:border-color .2s,background-color .2s}
+.branch>a:hover{border-color:var(--ink);background:#fff}
+.branch>a .ico{width:18px;height:18px}
+.branch.call{background:var(--ink);color:#fff}
+.branch.call small,.branch.call p{color:#c9d0d6}
+.branch.call h3{color:#fff;font-size:clamp(1.4rem,1.7cqw,1.85rem)}
+.branch.call>a{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.branch.call>a:hover{background:#ff7d3d;border-color:#ff7d3d}
+
+/* Sabit WhatsApp düğmesi */
+.wafab{position:fixed;right:clamp(16px,2cqw,28px);bottom:clamp(16px,2cqw,28px);z-index:12;display:inline-flex;align-items:center;gap:9px;height:52px;padding:0 18px 0 15px;border-radius:26px;background:var(--ink);color:#fff;font-weight:680;text-decoration:none;box-shadow:0 6px 22px #08111b40;transition:transform .2s ease,opacity .2s ease}
+.wafab .ico{width:22px;height:22px;color:var(--orange)}
+.wafab:hover{transform:translateY(-2px)}
+.wafab:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+body.lock .wafab,body.previewing .wafab,body:has(#snack.show) .wafab{opacity:0;pointer-events:none}
+
+/* Listeye eklenince sayaç kısa bir vurgu yapar */
+#count.bump{animation:bump .45s ease-out}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+@container shop (max-width:840px){
+ .steps ol{grid-template-columns:1fr;gap:14px}
+ .branchgrid{grid-template-columns:1fr 1fr}
+ .branch.call{grid-column:1/-1}
+}
+@container shop (max-width:650px){
+ .branchgrid{grid-template-columns:1fr}
+ .steps span{font-size:.9rem}
+ .wafab{width:52px;padding:0;justify-content:center}
+ .wafab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media (prefers-reduced-motion:reduce){#count.bump{animation:none}.wafab{transition:none}}
+
+/* ---- Statik katalog sayfaları ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 18px;border:1px solid #10192233;border-radius:5px;font-weight:680;color:var(--ink);background:#fff;transition:background-color .18s,border-color .18s}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--orange);border-color:var(--orange);color:#10151a}
+.btn.primary:hover{background:#ff8246;border-color:#ff8246}
+.btn .ico{width:19px;height:19px}
+.hdrcta{display:inline-flex;align-items:center;gap:9px;min-height:45px;padding:0 16px;border-radius:5px;background:var(--ink);color:#fff;font-weight:650;font-size:.94rem}
+.hdrcta .ico{color:var(--orange)}
+.static .crumb a{color:var(--gray)}
+.static .crumb a:hover{color:var(--ink)}
+.static .crumb .ico{width:15px;height:15px}
+.pagehead{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:clamp(24px,4cqw,80px);align-items:start;margin-bottom:clamp(26px,2.6cqw,46px)}
+.pagehead h1{margin:0 0 .3em}
+.lead{font-size:clamp(1.05rem,1.2cqw,1.25rem);line-height:1.55;max-width:62ch;margin:0 0 12px;color:var(--ink)}
+.geo{color:var(--gray);line-height:1.6;max-width:66ch;margin:0}
+.quote{display:flex;flex-direction:column;gap:10px;background:var(--mist);border-radius:7px;padding:clamp(20px,1.85cqw,30px)}
+.quote strong{font-size:clamp(1.5rem,2cqw,2.1rem);letter-spacing:-.03em;line-height:1.1}
+.quote p{margin:0 0 6px;color:var(--gray);line-height:1.5}
+.catgrid{row-gap:26px}
+.askprice{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:650}
+.askprice .ico{width:17px;height:17px;color:var(--orange)}
+.part:hover .askprice{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px;text-decoration-thickness:2px}
+.note{color:var(--gray);font-size:.88rem;margin:26px 0 0;max-width:80ch}
+.askband{margin:clamp(30px,3cqw,54px) 0 0;padding:clamp(20px,2cqw,32px);border-left:4px solid var(--orange);background:var(--mist);border-radius:0 7px 7px 0}
+.askband h2{margin:0 0 6px;font-size:clamp(1.2rem,1.5cqw,1.6rem);letter-spacing:-.03em}
+.askband p{margin:0;line-height:1.55;max-width:70ch}
+.catpage .branches{padding:0}
+.faq{margin:clamp(10px,1cqw,20px) 0 0;max-width:900px}
+.faq h2{font-size:clamp(1.5rem,2.2cqw,2.3rem);letter-spacing:-.04em;margin:clamp(26px,2.6cqw,46px) 0 12px}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:680;font-size:1.05rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .ico{transition:transform .2s}
+.faq details[open] summary .ico{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--gray);line-height:1.6;max-width:70ch}
+.regions .family{min-height:150px}
+.regions .family>div{width:100%}
+.static main{min-height:60vh}
+@container shop (max-width:1030px){
+ .static.navopen #nav{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#fff;padding:8px var(--pad) 18px;box-shadow:0 12px 24px #08111b22;z-index:9}
+ .static.navopen #nav a{min-height:48px;display:flex;align-items:center;gap:10px;font-size:1rem;border-bottom:1px solid var(--rule)}
+ .static header .bar{position:relative}
+}
+@container shop (max-width:840px){.pagehead{grid-template-columns:1fr}}
+@container shop (max-width:650px){
+ .hdrcta{width:44px;padding:0;justify-content:center}
+ .hdrcta span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .catgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;row-gap:20px}
+ .askprice{font-size:.84rem}
+}
+@media (prefers-reduced-motion:reduce){.faq summary .ico{transition:none}}
+
+/* Yayında mobil önizleme düğmesi gizli */
+#mobileview{display:none}
