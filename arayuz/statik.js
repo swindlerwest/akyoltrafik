@@ -10,3 +10,11 @@
     if(e.key==='Escape'&&document.body.classList.contains('navopen')){document.body.classList.remove('navopen');b.setAttribute('aria-expanded','false');b.focus()}
   });
 })();
+// Ürün sayfasında küçük görsele basınca büyük görsel değişir
+(()=>{
+  const main=document.getElementById('mainpic'); if(!main)return;
+  document.querySelectorAll('.thumbs button[data-src]').forEach(b=>b.addEventListener('click',()=>{
+    main.src=b.dataset.src;
+    document.querySelectorAll('.thumbs button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  }));
+})();
