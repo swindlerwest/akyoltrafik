@@ -118,3 +118,6 @@ body.lock .wafab,body.previewing .wafab,body:has(#snack.show) .wafab{opacity:0;p
 .partpic .cutout{height:auto}
 .static .crumb{flex-wrap:wrap;row-gap:4px}
 .static .crumb>span:last-child{min-width:0}
+
+/* Üst menüde Akyol amblemi */
+header .logo i{transform:none;box-shadow:none;background:url(../gorseller/akyol-amblem.webp) center/contain no-repeat;width:2.12em;height:1.69em;margin:0 .42em 0 0;flex:none}
