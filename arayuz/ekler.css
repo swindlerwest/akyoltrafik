@@ -121,3 +121,6 @@ body.lock .wafab,body.previewing .wafab,body:has(#snack.show) .wafab{opacity:0;p
 
 /* Üst menüde Akyol amblemi */
 header .logo i{transform:none;box-shadow:none;background:url(../gorseller/akyol-amblem.webp) center/contain no-repeat;width:2.12em;height:1.69em;margin:0 .42em 0 0;flex:none}
+
+/* Alt bölümde (koyu zemin) Akyol amblemi, beyaz plaka üzerinde */
+footer .logo i{transform:none;box-shadow:none;background:#fff url(../gorseller/akyol-amblem.webp) center/84% no-repeat;border-radius:.28em;width:2.4em;height:2em;margin:0 .42em 0 0;flex:none}
