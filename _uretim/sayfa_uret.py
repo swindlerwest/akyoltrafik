@@ -1,0 +1,347 @@
+"""Akyol Trafik statik ürün sayfalarını üretir.
+Kullanım: python3 sayfa_uret.py <site_klasoru> [--yayin]
+--yayin verilmezse sayfalar noindex kalır (taslak). Yayına alırken --yayin ile yeniden üret.
+Girdi: gruplar.json (grup adları ve metinleri), urunler.json (gorsel_hazirla.py çıktısı),
+isteğe bağlı adlar.csv (kod;ad;aciklama) geldiğinde kartlarda model adı gösterilir."""
+import sys, os, json, html, urllib.parse, datetime, shutil
+
+SITE = sys.argv[1]
+YAYIN = '--yayin' in sys.argv
+ARAC = os.path.dirname(os.path.abspath(__file__))
+G = json.load(open(os.path.join(ARAC, 'gruplar.json'), encoding='utf-8'))
+U = json.load(open(os.path.join(ARAC, 'urunler.json'), encoding='utf-8'))
+ADLAR = {}
+if os.path.exists(os.path.join(ARAC, 'adlar.csv')):
+    for line in open(os.path.join(ARAC, 'adlar.csv'), encoding='utf-8-sig'):
+        p = [x.strip().strip('"') for x in line.split(';')]
+        if len(p) >= 2 and p[0] and p[0] != 'kod': ADLAR[p[0]] = p[1:]
+
+sys.path.insert(0, ARAC)
+import urun_veri
+PRODS, MODELS = urun_veri.load(SITE, G, U)
+BYG = {}
+for _p in PRODS: BYG.setdefault(_p['model']['group'], []).append(_p)
+DOMAIN = 'https://www.akyoltrafik.com'
+TEL, TELTXT = '+905337067067', '0533 706 70 67'
+E = html.escape
+ANA = {a['slug']: a for a in G['ana']}
+GR = [g for g in G['gruplar'] if BYG.get(g['slug'])]  # ürünü olmayan grup hiçbir yerde görünmez
+ANALAR = [a for a in G['ana'] if any(g['ana'] == a['slug'] for g in GR)]
+
+def wa(text):
+    return 'https://wa.me/905337067067?text=' + urllib.parse.quote(text)
+
+IC = {
+ 'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+ 'arrow': '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+ 'chev': '<path d="m9 18 6-6-6-6"/>',
+ 'phone': '<path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/>',
+ 'pin': '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+ 'nav': '<polygon points="3 11 22 2 13 21 11 13 3 11"/>',
+ 'menu': '<path d="M4 12h16"/><path d="M4 6h16"/><path d="M4 18h16"/>',
+ 'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+ 'list': '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+}
+def ic(n):
+    return '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + IC[n] + '</svg>'
+WA = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21.5 11.8a9.4 9.4 0 0 1-14 8.3l-5 1.4 1.4-5a9.4 9.4 0 1 1 17.6-4.7Z"/><path fill="currentColor" stroke="none" d="M8 6.8c.6-.4 1.4-.2 1.6.2l1.1 2.5c.2.6-.8 1.3-1.1 1.7.7 1.4 1.9 2.6 3.5 3.2.6-.5 1.1-1.6 1.7-1.4l2.5 1.2c.4.3.1 1.4-.4 2-1.4 1.7-4.8.6-7.1-1.4C6.5 12 5.9 8.5 8 6.8Z"/></svg>'
+
+BRANCHES = [
+ {'kind': 'Merkez · Yenimahalle', 'title': 'İvedik OSB · Fora İş Merkezi', 'addr': '1354. Sokak No: 138/60, Serhat Mahallesi, Yenimahalle / Ankara', 'lat': '39.9937318', 'lon': '32.7587539', 'street': '1354. Sokak No: 138/60, Fora İş Merkezi', 'loc': 'Yenimahalle'},
+ {'kind': 'Şube · Sincan', 'title': 'Ahi Evran OSB · Sinova İş Merkezi', 'addr': 'Sinova İş Merkezi No: 4/39, Ahi Evran OSB Mahallesi, Sincan / Ankara', 'lat': '39.984156', 'lon': '32.5558736', 'street': 'Ahi Evran OSB Mahallesi, Sinova İş Merkezi No: 4/39', 'loc': 'Sincan'},
+]
+
+def head(R, path, title, desc, ld, og_img='gorseller/saha.webp'):
+    robots = 'index,follow' if YAYIN else 'noindex,nofollow'
+    return f'''<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101820">
+<meta name="robots" content="{robots}">
+<title>{E(title)}</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{DOMAIN}/{path}">
+<meta property="og:type" content="website"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Akyol Trafik">
+<meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{DOMAIN}/{path}"><meta property="og:image" content="{DOMAIN}/{og_img}">
+<link rel="icon" href="{R}favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{R}arayuz/temel.css"><link rel="stylesheet" href="{R}arayuz/ekler.css">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("<", chr(92) + "u003c")}</script>
+</head>'''
+
+def header(R, cur=''):
+    links = [('urunler/', ic('grid') + 'Ürünler', 'urunler'), ('index.html#subelerimiz', 'Şubelerimiz', ''), ('index.html#iletisim', 'İletişim', ''), ('index.html#hakkimizda', 'Hakkımızda', ''), ('index.html#is-guvenligi-mevzuati', 'İSG rehberi', ''), ('bolge/', 'Ankara OSB', 'bolge')]
+    nav = ''.join(f'<a href="{R}{h}"{" aria-current=page" if k and k == cur else ""}>{t}</a>' for h, t, k in links)
+    return f'''<body class="static"><div id="viewport"><header><div class="bar wide"><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><nav id="nav" aria-label="Ana menü">{nav}</nav><div class="tools">
+<a class="hdrcta" href="{wa('Merhaba, ürünleriniz için teklif almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA}<span>Teklif iste</span></a>
+<button class="square" id="menu" aria-label="Menü" aria-expanded="false" aria-controls="nav">{ic('menu')}</button>
+</div></div></header>'''
+
+def footer(R):
+    return f'''<footer><div class="footbody wide"><div><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><p>İş giyimi, kişisel koruyucu donanım ve trafik ekipmanları.</p></div><div><strong>Ürünler</strong>{''.join(f'<a href="{R}urunler/{a["slug"]}/">{E(a["name"])}</a>' for a in ANALAR[:4])}</div><div><strong>Ankara</strong><a href="{R}bolge/ivedik-osb/">İvedik OSB</a><a href="{R}bolge/ostim/">OSTİM</a><a href="{R}bolge/sincan-osb/">Sincan OSB'ler</a><a href="{R}index.html#subelerimiz">Şubelerimiz</a></div><div><strong>İletişim</strong><a href="tel:{TEL}">{ic('phone')}{TELTXT}</a><a href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA} WhatsApp</a></div></div><div class="wide"><span><strong>Akyol Trafik</strong> &nbsp; / &nbsp; {'Ankara' if YAYIN else 'Taslak sürüm'}</span><span>Fi-Up Branding</span></div></footer>
+<a class="wafab" href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’tan yazın">{WA}<span>WhatsApp</span></a>
+</div><script src="{R}arayuz/statik.js"></script></body></html>'''
+
+def crumb(R, parts):
+    out = [f'<a href="{R}index.html">Ana sayfa</a>']
+    for h, t in parts[:-1]: out.append(f'<a href="{R}{h}">{E(t)}</a>')
+    out.append(f'<span aria-current="page">{E(parts[-1][1])}</span>')
+    return '<nav class="crumb" aria-label="Sayfa konumu">' + f' {ic("chev")} '.join(out) + '</nav>'
+
+def crumb_ld(parts):
+    items = [{'@type': 'ListItem', 'position': 1, 'name': 'Ana sayfa', 'item': DOMAIN + '/'}]
+    for i, (h, t) in enumerate(parts):
+        items.append({'@type': 'ListItem', 'position': i + 2, 'name': t, 'item': DOMAIN + '/' + h})
+    return {'@type': 'BreadcrumbList', 'itemListElement': items}
+
+def store_ld():
+    return [{'@type': 'Store', 'name': 'Akyol Trafik ' + b['loc'], 'telephone': TEL, 'url': DOMAIN + '/',
+             'address': {'@type': 'PostalAddress', 'streetAddress': b['street'], 'addressLocality': b['loc'], 'addressRegion': 'Ankara', 'addressCountry': 'TR'},
+             'geo': {'@type': 'GeoCoordinates', 'latitude': float(b['lat']), 'longitude': float(b['lon'])}} for b in BRANCHES]
+
+def branch_cards():
+    cards = ''.join(f'<article class="branch"><small>{ic("pin")}{b["kind"]}</small><h3>{b["title"]}</h3><p>{b["addr"]}</p><a href="https://www.google.com/maps/dir/?api=1&amp;destination={b["lat"]},{b["lon"]}" target="_blank" rel="noopener noreferrer">{ic("nav")}Yol tarifi al</a></article>' for b in BRANCHES)
+    return f'<div class="branchgrid">{cards}<article class="branch call"><small>Telefon ve WhatsApp</small><h3><a href="tel:{TEL}">{TELTXT}</a></h3><p>Model kodlarını ve adetleri tek mesajla gönderin, fiyat ve stok bilgisi alın.</p><a href="{wa("Merhaba, ürünleriniz için teklif almak istiyorum.")}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan yazın</a></article></div>'
+
+# Bölge cümleleri: her grupta aynı paragraf tekrar etmesin diye sırayla değişir
+YER = [
+ lambda n, p: f'Ankara’da {p} arıyorsanız Yenimahalle’deki mağazamız İvedik OSB içinde, OSTİM’e birkaç dakika mesafede. Sincan şubemiz Ahi Evran OSB’de; Sincan 1. OSB (ASO 1. OSB), Başkent OSB ve Etimesgut tarafındaki işletmelere yakın.',
+ lambda n, p: f'{n} siparişlerinizi İvedik OSB’deki Fora İş Merkezi mağazamızdan veya Sincan Ahi Evran OSB’deki Sinova İş Merkezi şubemizden takip edebilirsiniz. OSTİM, İvedik, Sincan ve Yenimahalle’deki firmalar için toplu teklif hazırlıyoruz.',
+ lambda n, p: f'OSTİM ve İvedik OSB’deki atölyeler Yenimahalle mağazamıza, Sincan 1. OSB, Ahi Evran OSB ve Başkent OSB’deki fabrikalar Sincan şubemize yakındır. {n} için iki mağazamızdan da fiyat isteyebilirsiniz.',
+]
+
+def tile(g, pr, R):
+    m = pr['model']
+    sub = pr['color'] if len(m['vars']) > 1 else (pr['code'] or g['name'])
+    alt = f"{pr['title']}, {pr['code']}, Akyol Trafik Ankara".replace(', ,', ',')
+    return (f'<article class="part"><a href="{R}urun/{pr["slug"]}/" aria-label="{E(pr["title"])}">'
+            f'<div class="partpic"><img class="cutout" loading="lazy" decoding="async" src="{R}{pr["img"]}" width="600" height="600" alt="{E(alt)}"></div>'
+            f'<div class="partinfo"><small>{E(pr["code"] or g["name"])}</small><strong>{E(m["name"])}</strong><span>{E(sub)}</span></div></a></article>')
+
+def write(path, content):
+    full = os.path.join(SITE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    open(full, 'w', encoding='utf-8').write(content)
+
+def family(R, href, name, caption, img, count):
+    return f'<a class="family" href="{R}{href}"><div><strong>{E(name)}</strong><span>{E(caption)}</span></div><img class="cutout" alt="" loading="lazy" src="{R}{img}"><b>{count} ürün {ic("arrow")}</b></a>'
+
+def cover(g):
+    its = BYG.get(g['slug']) or U[g['slug']]
+    return its[0]['img']
+
+def count(slug):
+    return len(BYG.get(slug, []))
+
+def faq_block(items):
+    return '<section class="faq"><h2>Sık sorulanlar</h2>' + ''.join(f'<details><summary>{E(q)}{ic("plus")}</summary><p>{E(a)}</p></details>' for q, a in items) + '</section>'
+
+def faq_ld(items):
+    return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
+
+pages = []
+# --- Grup sayfaları
+for i, g in enumerate(GR):
+    R = '../../'
+    a = ANA[g['ana']]
+    its = BYG.get(g['slug'], [])
+    if not its: continue
+    path = f'urunler/{g["slug"]}/'
+    n = len(its)
+    title = f'{g["name"]} Ankara | İvedik OSB, Ostim, Sincan | Akyol Trafik'
+    desc = f'{g["name"]} modelleri: {g["intro"].split(".")[0].lower() if False else g["intro"].split(".")[0]}. İvedik OSB, OSTİM ve Sincan Ahi Evran OSB mağazalarımızdan {n} ürün için fiyat ve stok sorun.'
+    parts = [('urunler/', 'Ürünler'), (f'urunler/{a["slug"]}/', a['name']), (path, g['name'])]
+    faq = [
+     (f'{g["plural"].capitalize()} için fiyat nasıl alırım?', f'Beğendiğiniz ürünün kodunu ({its[0]["code"]} gibi) WhatsApp’tan veya telefonla iletin. Fiyat; model, adet ve stok durumuna göre satış ekibimiz tarafından bildirilir.'),
+     ('Teklif için hangi bilgileri göndermeliyim?', f'{g["ask"].capitalize()}. Toplu alımlarda tüm kalemleri tek mesajda göndermeniz yeterli.'),
+     ('Ürünleri mağazada görebilir miyim?', 'Yenimahalle İvedik OSB’deki Fora İş Merkezi mağazamıza veya Sincan Ahi Evran OSB’deki Sinova İş Merkezi şubemize gelebilirsiniz. Stok durumunu gelmeden önce telefonla sormanızı öneririz.'),
+    ]
+    others = [x for x in GR if x['ana'] == g['ana'] and x['slug'] != g['slug']]
+    if len(others) < 3:
+        others += [x for x in GR if x['ana'] != g['ana']][i % 7: i % 7 + (3 - len(others))]
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR',
+         'about': g['name'], 'isPartOf': {'@type': 'WebSite', 'name': 'Akyol Trafik', 'url': DOMAIN + '/'},
+         'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': it['title'], 'url': DOMAIN + '/urun/' + it['slug'] + '/', 'image': DOMAIN + '/' + it['img']} for k, it in enumerate(its[:30])]}},
+        crumb_ld(parts), faq_ld(faq)]}
+    body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
+<div class="pagehead"><div><h1>{E(g["name"])}</h1><p class="lead">{E(g["intro"])}</p><p class="geo">{E(YER[i % 3](g["name"], g["plural"]))}</p></div>
+<aside class="quote"><strong>{n} ürün</strong><p>Ürüne tıklayın; renk seçeneklerini, ürün kodunu ve açıklamasını görün.</p><a class="btn primary" href="{wa(f"Merhaba, {g['plural']} için teklif almak istiyorum.")}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a><a class="btn" href="tel:{TEL}">{ic("phone")}{TELTXT}</a></aside></div>
+<div class="shelf relatedGrid catgrid">{"".join(tile(g, it, R) for it in its)}</div>
+<p class="note">Görseller tedarikçi kataloglarından alınmış temsilî ürün fotoğraflarıdır. Renk, beden ve teknik özellikleri sipariş öncesi satış ekibimizle doğrulayın.</p>
+<section class="askband"><h2>Teklif için gerekenler</h2><p>{E(g["ask"].capitalize())}. Birden fazla ürün grubunu aynı mesajda sorabilirsiniz.</p></section>
+<section class="branches"><div class="khead"><h2>Ankara’da {E(g["plural"])} nereden alınır?</h2><a class="textlink" href="{R}bolge/">Bölgeler {ic("arrow")}</a></div>{branch_cards()}</section>
+{faq_block(faq)}
+<div class="khead"><h2>İlgili ürün grupları</h2><a class="textlink" href="{R}urunler/{a["slug"]}/">{E(a["name"])} {ic("arrow")}</a></div>
+<div class="families">{"".join(family(R, f"urunler/{x['slug']}/", x["name"], x["intro"].split(".")[0], cover(x), count(x["slug"])) for x in others[:6])}</div>
+</section></main>'''
+    write(path + 'index.html', head(R, path, title, desc, ld, its[0]['img']) + header(R, 'urunler') + body + footer(R))
+    pages.append(path)
+
+
+# --- Ürün sayfaları (her renk / varyant ayrı sayfa)
+GS0 = {g['slug']: g for g in GR}
+def swatch(pr, cur, R):
+    t = f'<i class="tone" style="background:{pr["tone"]}"></i>' if pr['tone'] else ''
+    return f'<a class="{"current" if cur else ""}" href="{R}urun/{pr["slug"]}/"{" aria-current=page" if cur else ""}>{t}{E(pr["color"])}</a>'
+for k, pr in enumerate(PRODS):
+    R = '../../'
+    m = pr['model']; g = GS0[m['group']]; a = ANA[g['ana']]
+    path = f'urun/{pr["slug"]}/'
+    multi = len(m['vars']) > 1
+    name = pr['title']
+    title = f'{name} | {pr["code"] + " | " if pr["code"] else ""}Ankara | Akyol Trafik'
+    if len(title) > 95: title = f'{name} | Ankara | Akyol Trafik'
+    first = m['desc'].split('. ')[0].rstrip('.')
+    desc = (first[:118].rsplit(' ', 1)[0] if len(first) > 120 else first) + '. Ankara İvedik OSB ve Sincan mağazalarımızda.'
+    parts = [('urunler/', 'Ürünler'), (f'urunler/{a["slug"]}/', a['name']), (f'urunler/{g["slug"]}/', g['name']), (path, name)]
+    imgs = urun_veri.galeri(m, pr)
+    peers = [x for x in BYG[g['slug']] if x['model'] is not m][:0]
+    others = [x for x in BYG[g['slug']] if x['model'] is not m]
+    start = (k * 7) % max(1, len(others))
+    rel = (others[start:] + others[:start])[:4]
+    geo = YER[k % 3](g['name'], g['plural'])
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Product', 'name': name, 'sku': pr['code'] or None, 'mpn': pr['code'] or None, 'color': pr['color'], 'category': g['name'],
+         'image': [DOMAIN + '/' + i for i, _ in imgs], 'description': m['desc'], 'url': DOMAIN + '/' + path,
+         'isVariantOf': {'@type': 'ProductGroup', 'name': m['name'], 'productGroupID': m['key'], 'variesBy': 'https://schema.org/color'} if multi else None},
+        crumb_ld(parts), store_ld()[k % 2]]}
+    for o in ld['@graph']:
+        for kk in [kk for kk, vv in list(o.items()) if vv is None]: del o[kk]
+    variant = f'<div class="optionbox"><div class="labelrow">Renk ve seçenekler <span>{len(m["vars"])} seçenek</span></div><div class="swatches">{"".join(swatch(v, v is pr, R) for v in m["vars"])}</div></div>' if multi else ''
+    thumbs = ''
+    if len(imgs) > 1:
+        thumbs = '<div class="thumbs">' + ''.join(f'<button type="button" data-src="{R}{i}" aria-label="{E(l)}" aria-pressed="{"true" if n == 0 else "false"}"><img class="cutout" alt="" loading="lazy" src="{R}{i}"></button>' for n, (i, l) in enumerate(imgs)) + '<small>Görsel temsilidir.</small></div>'
+    msg = f'Merhaba, {m["name"]}' + (f' ({pr["color"]})' if multi else '') + (f', kod {pr["code"]},' if pr['code'] else '') + ' için fiyat ve stok bilgisi alabilir miyim?'
+    spec = f'<dl class="pspec">' + (f'<div><dt>Ürün kodu</dt><dd>{E(pr["code"])}</dd></div>' if pr['code'] else '') + f'<div><dt>{"Renk / seçenek" if multi else "Renk"}</dt><dd>{E(pr["color"])}</dd></div>' + (f'<div><dt>Bedenler</dt><dd>{E(", ".join(m["sizes"]))}</dd></div>' if m.get('sizes') else '') + f'<div><dt>Ürün grubu</dt><dd><a href="{R}urunler/{g["slug"]}/">{E(g["name"])}</a></dd></div></dl>'
+    terms = ', '.join([f'{m["name"].split(" ", 1)[-1] if pr["code"] and m["name"].startswith(pr["code"]) else m["name"]} fiyatı', f'{g["name"].lower()} Ankara', f'{g["name"].lower()} Ostim', f'{g["name"].lower()} İvedik OSB', f'{g["name"].lower()} Sincan OSB'])
+    body = f"""<main><section class="wide sub">{crumb(R, parts)}
+<div class="viewproduct"><div class="gallery"><div class="stage"><span class="art"><img class="cutout" id="mainpic" src="{R}{pr['img']}" width="600" height="600" alt="{E(name + (', ' + pr['code'] if pr['code'] else '') + ', Akyol Trafik Ankara')}"></span></div>{thumbs}</div>
+<div class="orderbox"><div class="eyebrow"><i></i>{E(g['name'])}</div><h1>{E(name)}</h1><p>{E(pr['sent'])}</p>{spec}{variant}
+<div class="orderbar pcta"><a class="btn primary" href="{wa(msg)}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan fiyat sor</a><a class="btn" href="tel:{TEL}">{ic('phone')}{TELTXT}</a></div>
+<div class="facts"><details open><summary>Ürün bilgileri {ic('plus')}</summary><p>{E(m['desc'])}</p></details><details><summary>Ankara’da nereden alınır? {ic('plus')}</summary><p>{E(geo)}</p></details><details><summary>Teklif için ne gerekli? {ic('plus')}</summary><p>{E(g['ask'].capitalize())}. Ürün kodunu ({E(pr['code'] or m['name'])}) mesajınıza ekleyin. Fiyat, stok ve teknik özellikler satış ekibimizle teyit edilir.</p></details></div>
+</div></div>
+<div class="khead"><h2>Aynı gruptaki ürünler</h2><a class="textlink" href="{R}urunler/{g['slug']}/">{E(g['name'])} {ic('arrow')}</a></div>
+<div class="shelf relatedGrid">{''.join(tile(GS0[x['model']['group']], x, R) for x in rel)}</div>
+<div class="refline"><p><b>İlgili aramalar</b> {E(terms)}.</p><a href="{R}bolge/ivedik-osb/">İvedik OSB</a><a href="{R}bolge/ostim/">OSTİM</a><a href="{R}bolge/sincan-osb/">Sincan OSB</a><a href="{R}bolge/ahi-evran-osb/">Ahi Evran OSB</a></div>
+</section></main>"""
+    write(path + 'index.html', head(R, path, title, desc, ld, pr['img']) + header(R, 'urunler') + body + footer(R))
+    pages.append(path)
+
+# --- Ana kategori sayfaları
+for a in ANALAR:
+    R = '../../'
+    path = f'urunler/{a["slug"]}/'
+    gs = [g for g in GR if g['ana'] == a['slug']]
+    total = sum(count(g['slug']) for g in gs)
+    title = f'{a["name"]} Ankara | İvedik OSB ve Sincan | Akyol Trafik'
+    desc = f'{a["caption"]}. Ankara İvedik OSB, OSTİM ve Sincan’daki mağazalarımızdan {total} ürün için toplu teklif alın.'
+    parts = [('urunler/', 'Ürünler'), (path, a['name'])]
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts)]}
+    body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
+<div class="pagehead"><div><h1>{E(a["name"])}</h1><p class="lead">{E(a["intro"])}</p><p class="geo">Yenimahalle İvedik OSB ve Sincan Ahi Evran OSB mağazalarımız OSTİM, Sincan 1. OSB ve Başkent OSB’deki işletmelere yakındır.</p></div>
+<aside class="quote"><strong>{total} ürün</strong><p>{len(gs)} ürün grubunda. Model kodlarıyla tek mesajda teklif isteyin.</p><a class="btn primary" href="{wa(f"Merhaba, {a['name'].lower()} için teklif almak istiyorum.")}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a></aside></div>
+<div class="families">{"".join(family(R, f"urunler/{g['slug']}/", g["name"], g["intro"].split(".")[0], cover(g), count(g["slug"])) for g in gs)}</div>
+<section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+</section></main>'''
+    write(path + 'index.html', head(R, path, title, desc, ld, cover(gs[0])) + header(R, 'urunler') + body + footer(R))
+    pages.append(path)
+
+# --- Ürün kataloğu ana sayfası
+R = '../'
+path = 'urunler/'
+total = len(PRODS)
+title = 'Ürün Kataloğu | İş Güvenliği ve Trafik Ürünleri Ankara | Akyol Trafik'
+desc = f'İş elbisesi, baret, iş ayakkabısı, eldiven, trafik konisi, delinatör, levha ve yüksekte çalışma ekipmanı. {total} ürün, Ankara İvedik OSB ve Sincan mağazalarında.'
+sections = ''
+for a in ANALAR:
+    gs = [g for g in GR if g['ana'] == a['slug']]
+    sections += f'<div class="khead"><h2>{E(a["name"])}</h2><a class="textlink" href="{R}urunler/{a["slug"]}/">Tümünü gör {ic("arrow")}</a></div><div class="families">{"".join(family(R, f"urunler/{g['slug']}/", g["name"], g["intro"].split(".")[0], cover(g), count(g["slug"])) for g in gs)}</div>'
+ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld([(path, 'Ürünler')])] + store_ld()}
+body = f'''<main><section class="wide sub catpage">{crumb(R, [(path, 'Ürünler')])}
+<div class="pagehead"><div><h1>Ürün kataloğu</h1><p class="lead">İş giyimi, koruyucu donanım, trafik ve saha ürünleri tek katalogda. Her modelin kodunu WhatsApp’tan iletin, Ankara’daki mağazalarımızdan fiyat ve stok bilgisi alın.</p></div>
+<aside class="quote"><strong>{total} ürün</strong><p>{len(GR)} ürün grubunda.</p><a class="btn primary" href="{wa("Merhaba, ürünleriniz için teklif almak istiyorum.")}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a></aside></div>
+{sections}
+</section></main>'''
+write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'urunler') + body + footer(R))
+pages.append(path)
+
+# --- Bölge sayfaları
+BOLGE = [
+ {'slug': 'ivedik-osb', 'name': 'İvedik OSB', 'h1': 'İvedik OSB iş güvenliği ve iş elbisesi', 'yakin': 0,
+  'p': ['Merkez mağazamız İvedik OSB’de, Serhat Mahallesi 1354. Sokak’taki Fora İş Merkezi’nde. Bölgedeki metal işleme, mobilya ve makine atölyeleri için baret, iş eldiveni, iş gözlüğü, iş ayakkabısı ve ekip kıyafetlerini tek teklifte topluyoruz.',
+        'Atölyenize gelmeden önce model kodlarını WhatsApp’tan gönderin; stokta olanları hazırlayalım, olmayanlar için tedarik süresini bildirelim.'],
+  'gruplar': ['is-eldiveni', 'is-gozlugu', 'baret', 'is-ayakkabisi-ve-botu', 'is-tulumu', 'kulak-koruma']},
+ {'slug': 'ostim', 'name': 'OSTİM', 'h1': 'OSTİM iş güvenliği malzemeleri', 'yakin': 0,
+  'p': ['OSTİM OSB’deki işletmeler için en yakın mağazamız İvedik OSB’deki Fora İş Merkezi’ndedir. Kaynak, talaşlı imalat ve montaj işlerinde kullanılan koruyucu donanımı ve iş kıyafetini aynı yerden alabilirsiniz.',
+        'Toplu iş elbisesi siparişlerinde beden dağılımını, KKD siparişlerinde model kodlarını ve adetleri tek mesajda iletmeniz yeterli.'],
+  'gruplar': ['is-montu-ve-ceket', 'is-pantolonu', 'is-yelegi', 'is-eldiveni', 'toz-maskesi', 'gaz-maskesi-ve-filtre']},
+ {'slug': 'sincan-osb', 'name': 'Sincan OSB’ler', 'h1': 'Sincan OSB iş güvenliği ve trafik ürünleri', 'yakin': 1,
+  'p': ['Sincan şubemiz Ahi Evran OSB’deki Sinova İş Merkezi’nde. Sincan 1. OSB (ASO 1. OSB), Ahi Evran OSB ve Başkent OSB’deki fabrikalar ile Etimesgut’taki işletmeler için en yakın satış noktamızdır.',
+        'Fabrika sahası için trafik konisi, kasis, köşe koruyucu ve trafik aynası; üretim ekipleri için iş ayakkabısı, reflektörlü yelek ve iş elbisesi taleplerinizi birlikte gönderebilirsiniz.'],
+  'gruplar': ['trafik-konisi-ve-duba', 'kasis-ve-yol-ekipmani', 'trafik-aynasi', 'reflektorlu-ikaz-yelegi', 'is-ayakkabisi-ve-botu', 'yuksekte-calisma-ekipmanlari']},
+ {'slug': 'ahi-evran-osb', 'name': 'Ahi Evran OSB', 'h1': 'Ahi Evran OSB iş güvenliği mağazası', 'yakin': 1,
+  'p': ['Ahi Evran OSB Mahallesi’ndeki Sinova İş Merkezi No: 4/39’da hizmet veriyoruz. Bölgedeki firmalar iş elbisesi, KKD, levha ve saha malzemelerini şubemizden sorabilir.',
+        'İSG levhaları, ıslak zemin uyarı levhaları ve emici pedler gibi tesis içi ürünleri de aynı teklife ekleyebilirsiniz.'],
+  'gruplar': ['trafik-ve-isg-levhalari', 'islak-zemin-uyari-levhasi', 'emici-ped-ve-yag-emici', 'is-tisortu-ve-polo', 'baret', 'reflektorlu-ikaz-yelegi']},
+]
+GS = {g['slug']: g for g in GR}
+for b in BOLGE:
+    R = '../../'
+    path = f'bolge/{b["slug"]}/'
+    br = BRANCHES[b['yakin']]
+    title = f'{b["h1"]} | Akyol Trafik Ankara'
+    desc = b['p'][0][:150].rsplit(' ', 1)[0] + '.'
+    parts = [('bolge/', 'Ankara OSB'), (path, b['name'])]
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts), store_ld()[b['yakin']]]}
+    body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
+<div class="pagehead"><div><h1>{E(b["h1"])}</h1>{"".join(f'<p class="lead">{E(x)}</p>' for x in b["p"])}</div>
+<aside class="quote"><strong>{E(br["title"])}</strong><p>{E(br["addr"])}</p><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={br["lat"]},{br["lon"]}" target="_blank" rel="noopener noreferrer">{ic("nav")}Yol tarifi al</a><a class="btn" href="tel:{TEL}">{ic("phone")}{TELTXT}</a></aside></div>
+<div class="khead"><h2>{E(b["name"])} için sık istenenler</h2><a class="textlink" href="{R}urunler/">Tüm ürünler {ic("arrow")}</a></div>
+<div class="families">{"".join(family(R, f"urunler/{s}/", GS[s]["name"], GS[s]["intro"].split(".")[0], cover(GS[s]), count(s)) for s in b["gruplar"] if s in GS)}</div>
+<section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+</section></main>'''
+    write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'bolge') + body + footer(R))
+    pages.append(path)
+# bölge hub
+R = '../'
+path = 'bolge/'
+title = 'Ankara OSB’lerde İş Güvenliği Malzemesi | İvedik, OSTİM, Sincan | Akyol Trafik'
+desc = 'İvedik OSB, OSTİM, Sincan 1. OSB, Ahi Evran OSB ve Başkent OSB’deki işletmeler için iş güvenliği, iş elbisesi ve trafik ürünleri. İki mağaza, tek teklif.'
+ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld([(path, 'Ankara OSB')])] + store_ld()}
+cards = ''.join(f'<a class="family" href="{R}bolge/{b["slug"]}/"><div><strong>{E(b["name"])}</strong><span>{E(BRANCHES[b["yakin"]]["title"])} mağazamıza yakın</span></div><b>Bölge sayfası {ic("arrow")}</b></a>' for b in BOLGE)
+body = f'''<main><section class="wide sub catpage">{crumb(R, [(path, 'Ankara OSB')])}
+<div class="pagehead"><div><h1>Ankara’daki organize sanayi bölgeleri</h1><p class="lead">{E(desc)}</p></div></div>
+<div class="families regions">{cards}</div>
+<section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+</section></main>'''
+write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'bolge') + body + footer(R))
+pages.append(path)
+
+# --- Panelin okuduğu ürün listesi
+katalog = {'ana': [{'slug': a['slug'], 'ad': a['name']} for a in G['ana']],
+           'gruplar': [{'slug': g['slug'], 'ana': g['ana'], 'ad': g['name']} for g in G['gruplar']],
+           'urunler': []}
+_gor = set()
+for pr in PRODS:
+    m = pr['model']
+    if m['key'] in _gor: continue
+    _gor.add(m['key'])
+    katalog['urunler'].append({'key': m['key'], 'ad': m['name'], 'kod': m['code'], 'grup': m['group'], 'aciklama': m['desc'], 'bedenler': m.get('sizes', []),
+        'renkler': [{'slug': v['slug'], 'renk': v['color'], 'kod': v['vcode'], 'cumle': v['sent'], 'gorseller': list(dict.fromkeys(i for i, _ in urun_veri.galeri(m, v)))} for v in m['vars']]})
+write('veri/urun-katalog.json', json.dumps(katalog, ensure_ascii=False, separators=(',', ':')))
+
+# --- Artık üretilmeyen ürün ve grup sayfalarını kaldır (panelden silinenler)
+_guncel = set(pages)
+for _kok in ('urun', 'urunler'):
+    for _d in os.listdir(os.path.join(SITE, _kok)):
+        if os.path.isdir(os.path.join(SITE, _kok, _d)) and f'{_kok}/{_d}/' not in _guncel:
+            shutil.rmtree(os.path.join(SITE, _kok, _d))
+
+# --- Site haritası ve robots
+today = datetime.date.today().isoformat()
+urls = [''] + pages
+sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{DOMAIN}/{u}</loc><lastmod>{today}</lastmod></url>\n' for u in urls) + '</urlset>\n'
+open(os.path.join(SITE, 'sitemap.xml'), 'w', encoding='utf-8').write(sm)
+open(os.path.join(SITE, 'robots.txt'), 'w', encoding='utf-8').write(('User-agent: *\nAllow: /\n' if YAYIN else 'User-agent: *\nDisallow: /\n') + f'Sitemap: {DOMAIN}/sitemap.xml\n')
+print(len(pages), 'sayfa', 'YAYIN' if YAYIN else 'TASLAK (noindex)')
