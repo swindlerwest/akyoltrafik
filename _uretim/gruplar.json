@@ -1,0 +1,513 @@
+{
+ "ana": [
+  {
+   "slug": "is-elbiseleri",
+   "name": "İş elbiseleri",
+   "caption": "Yelek, mont, pantolon, tulum ve tişört",
+   "intro": "Fabrika, şantiye, atölye ve mutfak ekipleri için iş kıyafetleri. Beden dağılımınızı ve logo baskısı isteğinizi iletin, ekip kıyafetinizi tek teklifte toplayalım."
+  },
+  {
+   "slug": "kisisel-koruyucu-donanim",
+   "name": "Koruyucu donanım",
+   "caption": "Baret, iş ayakkabısı, eldiven, gözlük ve maske",
+   "intro": "Kişisel koruyucu donanım (KKD) seçenekleri. Model ve numara listenizi gönderin, İvedik OSB veya Sincan mağazamızdan fiyat ve stok bilgisini alın."
+  },
+  {
+   "slug": "trafik-urunleri",
+   "name": "Trafik ürünleri",
+   "caption": "Koni, delinatör, bariyer, ışıklı uyarı ve otopark",
+   "intro": "Yol çalışması, otopark ve tesis içi trafik düzeni için ikaz ve yönlendirme ürünleri. Ölçü ve adetleri yazın, proje bazında teklif hazırlayalım."
+  },
+  {
+   "slug": "isg-levhalari",
+   "name": "İSG ve trafik levhaları",
+   "caption": "Uyarı, yasak, acil çıkış ve trafik işaretleri",
+   "intro": "İş yeri güvenlik işaretleri ve trafik levhaları. Sembol, ölçü ve malzeme tercihinizi iletin."
+  },
+  {
+   "slug": "yuksekte-calisma",
+   "name": "Yüksekte çalışma",
+   "caption": "Emniyet kemeri, lanyard, karabina ve halat",
+   "intro": "Yüksekte çalışma için emniyet kemeri ve bağlantı ekipmanları. Ekipman seçimini sisteminize ve risk değerlendirmenize göre teknik ekibinizle doğrulayın."
+  },
+  {
+   "slug": "santiye-ve-saha",
+   "name": "Şantiye ve saha",
+   "caption": "Zincir, kaymaz bant, emici ped ve saha malzemesi",
+   "intro": "Saha düzeni, dökülme müdahalesi ve günlük şantiye ihtiyaçları için malzemeler."
+  },
+  {
+   "slug": "outdoor-ve-taktik",
+   "name": "Outdoor ve taktik",
+   "caption": "Taktik bot, çanta, kemer, kılıf ve aksesuar",
+   "intro": "Güvenlik personeli, saha ekipleri ve outdoor kullanım için bot, çanta, kemer ve ekipman taşıma ürünleri."
+  }
+ ],
+ "gruplar": [
+  {
+   "slug": "is-yelegi",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Yelek"
+   ],
+   "name": "İş yeleği",
+   "plural": "iş yelekleri",
+   "intro": "Cepli, fermuarlı ve kapitoneli iş yelekleri. Atölye ustasından depo personeline kadar katmanlı giyime uygun modeller arasından seçim yapın.",
+   "ask": "model kodu, renk, beden dağılımı ve logo baskısı"
+  },
+  {
+   "slug": "reflektorlu-ikaz-yelegi",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Akyol-2/Yelek"
+   ],
+   "name": "Reflektörlü ikaz yeleği",
+   "plural": "reflektörlü ikaz yelekleri",
+   "intro": "Turuncu, fosforlu sarı, mavi, yeşil ve lacivert renklerde reflektör şeritli ikaz yelekleri. Fermuarlı, cırtlı ve cepli modeller toplu alımda beden bazında hazırlanır.",
+   "ask": "renk, beden dağılımı, cep isteği ve sırt baskısı"
+  },
+  {
+   "slug": "reflektorlu-mont-ve-yelek",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Reflektorlu-Giyim"
+   ],
+   "name": "Reflektörlü mont ve yelek",
+   "plural": "reflektörlü montlar",
+   "intro": "Yüksek görünürlük gereken yol, liman ve depo işleri için reflektörlü parka, mont ve yelekler.",
+   "ask": "model kodu, renk, beden dağılımı ve kullanım ortamı"
+  },
+  {
+   "slug": "is-montu-ve-ceket",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Mont-ve-Ceket"
+   ],
+   "name": "İş montu ve ceket",
+   "plural": "iş montları",
+   "intro": "Softshell, polar ve kanvas iş ceketleri ile kışlık montlar. Saha ve atölye ekipleri için takım halinde pantolonla birlikte sorabilirsiniz.",
+   "ask": "model kodu, renk, beden dağılımı ve logo yeri"
+  },
+  {
+   "slug": "is-pantolonu",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Pantolon"
+   ],
+   "name": "İş pantolonu",
+   "plural": "iş pantolonları",
+   "intro": "Kargo cepli, reflektör bantlı ve diz takviyeli iş pantolonları. Ceket ve yelek modelleriyle aynı renkte takım oluşturulabilir.",
+   "ask": "model kodu, renk, bel ölçüsü ve paça boyu"
+  },
+  {
+   "slug": "is-tulumu",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Tulum"
+   ],
+   "name": "İş tulumu",
+   "plural": "iş tulumları",
+   "intro": "Bahçıvan tipi, kollu tulumlar ve tek kullanımlık koruyucu tulumlar. Boya, bakım ve kimyasal işler için ayrı seçenekler bulunur.",
+   "ask": "model kodu, beden dağılımı ve kullanım amacı"
+  },
+  {
+   "slug": "is-tisortu-ve-polo",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Tisort"
+   ],
+   "name": "İş tişörtü ve polo yaka",
+   "plural": "iş tişörtleri",
+   "intro": "Bisiklet yaka, V yaka ve polo yaka iş tişörtleri. Kurumsal renk ve logo nakışı ile ekip kıyafeti olarak hazırlanabilir.",
+   "ask": "model kodu, renk, beden dağılımı ve nakış ya da baskı"
+  },
+  {
+   "slug": "is-sweatshirti",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Sweatshirt"
+   ],
+   "name": "İş sweatshirt",
+   "plural": "iş sweatshirtleri",
+   "intro": "Uzun kollu, polo yaka ve fermuarlı sweatshirtler. Soğuk havada iş tişörtünün üstüne giyilecek ekip kıyafeti için uygundur.",
+   "ask": "model kodu, renk, beden dağılımı ve logo"
+  },
+  {
+   "slug": "mesleki-giyim",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Mesleki-Giyim"
+   ],
+   "name": "Mesleki giyim",
+   "plural": "mesleki kıyafetler",
+   "intro": "Aşçı ceketi, önlük, iş gömleği, laboratuvar ve hizmet personeli kıyafetleri. Mutfak, sağlık ve temizlik ekipleri için.",
+   "ask": "model kodu, renk, beden dağılımı ve isim nakışı"
+  },
+  {
+   "slug": "polar-bere-ve-boyunluk",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Akyol-2/Bere"
+   ],
+   "name": "Polar bere ve boyunluk",
+   "plural": "polar bereler",
+   "intro": "Kış aylarında saha ekipleri için polar bere ve boyunluk takımları. Farklı renk seçenekleri bulunur.",
+   "ask": "renk ve adet"
+  },
+  {
+   "slug": "is-corabi-ve-aksesuar",
+   "ana": "is-elbiseleri",
+   "src": [
+    "Kardelen/Aksesuar"
+   ],
+   "name": "İş çorabı ve aksesuar",
+   "plural": "iş çorapları",
+   "intro": "İş ayakkabısıyla kullanılan kısa ve uzun konçlu çoraplar, termal çoraplar ve polar eldivenler.",
+   "ask": "model kodu, numara aralığı ve adet"
+  },
+  {
+   "slug": "baret",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Baret"
+   ],
+   "name": "Baret",
+   "plural": "baretler",
+   "intro": "Şantiye, fabrika ve elektrik işleri için iş güvenliği baretleri, yedek iç takımlar ve baret aksesuarları. Renk seçimi ekip ve görev ayrımı için kullanılabilir.",
+   "ask": "model kodu, renk, adet ve logo baskısı"
+  },
+  {
+   "slug": "is-eldiveni",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Eldiven"
+   ],
+   "name": "İş eldiveni",
+   "plural": "iş eldivenleri",
+   "intro": "Nitril ve poliüretan kaplı, kesilmeye ve ısıya karşı, kimyasal işler için uzun konçlu eldivenler. Doğru eldiven yapılan işe göre seçilir.",
+   "ask": "model kodu, beden ve çift adedi, yapılan iş"
+  },
+  {
+   "slug": "is-ayakkabisi-ve-botu",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Is-Ayakkabisi"
+   ],
+   "name": "İş ayakkabısı ve botu",
+   "plural": "iş ayakkabıları",
+   "intro": "Spor görünümlü iş ayakkabıları, bilekli iş botları ve kışlık modeller. Ekip için numara listesiyle tek seferde teklif alın.",
+   "ask": "model kodu, numara dağılımı ve çift adedi"
+  },
+  {
+   "slug": "is-gozlugu",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Goz-Koruma"
+   ],
+   "name": "İş gözlüğü ve göz koruma",
+   "plural": "iş gözlükleri",
+   "intro": "Şeffaf, füme ve sarı camlı iş gözlükleri, gözlük üstü modeller ile göz duşu istasyonları.",
+   "ask": "model kodu, cam rengi ve adet"
+  },
+  {
+   "slug": "kulak-koruma",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Kulak-Koruma"
+   ],
+   "name": "Kulaklık ve kulak tıkacı",
+   "plural": "kulak koruyucular",
+   "intro": "Baş bantlı ve baret takmalı kulaklıklar, kordonlu kulak tıkaçları. Gürültülü atölye ve makine başı çalışmaları için.",
+   "ask": "model kodu ve adet"
+  },
+  {
+   "slug": "toz-maskesi",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Maske"
+   ],
+   "name": "Toz maskesi",
+   "plural": "toz maskeleri",
+   "intro": "Ventilli ve ventilsiz, katlanabilir ve kalıp tip toz maskeleri. Toz ve partikül olan işlerde günlük kullanım için kutu halinde.",
+   "ask": "model kodu, koruma sınıfı ve kutu adedi"
+  },
+  {
+   "slug": "gaz-maskesi-ve-filtre",
+   "ana": "kisisel-koruyucu-donanim",
+   "src": [
+    "Kardelen/Maske-ve-Filtre"
+   ],
+   "name": "Gaz maskesi ve filtre",
+   "plural": "gaz maskeleri",
+   "intro": "Tam yüz ve yarım yüz maskeler ile bunlara uygun gaz ve partikül filtreleri. Filtre tipi ortamdaki maddeye göre seçilir.",
+   "ask": "maske ve filtre model kodu, ortamdaki gaz ya da toz, adet"
+  },
+  {
+   "slug": "trafik-konisi-ve-duba",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Koni-ve-Duba"
+   ],
+   "name": "Trafik konisi ve duba",
+   "plural": "trafik konileri",
+   "intro": "Reflektörlü trafik konileri, kauçuk tabanlı dubalar ve farklı boy seçenekleri. Yol çalışması, otopark ve fabrika sahası için.",
+   "ask": "model kodu, boy (cm) ve adet"
+  },
+  {
+   "slug": "delinator",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Delinator"
+   ],
+   "name": "Delinatör",
+   "plural": "delinatörler",
+   "intro": "Esnek ve sabit delinatörler, ağırlık tabanlı seyyar modeller ve yön levhalı başlıklar. Şerit ayırma ve yön gösterme için.",
+   "ask": "model kodu, boy, montaj şekli ve adet"
+  },
+  {
+   "slug": "isikli-uyari-ve-solar-levha",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Isikli-Uyari"
+   ],
+   "name": "Işıklı uyarı ve solar levha",
+   "plural": "ışıklı uyarı ürünleri",
+   "intro": "Flaşörlü ikaz lambaları, güneş enerjili levhalar ve sinyalizasyon lambaları. Gece görünürlüğü gereken yol çalışmaları için.",
+   "ask": "model kodu, levha tipi ve adet"
+  },
+  {
+   "slug": "bariyer-ve-seyyar-levha",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Bariyer-ve-Levha"
+   ],
+   "name": "Bariyer ve seyyar levha",
+   "plural": "bariyerler",
+   "intro": "Plastik su bariyerleri, akordeon bariyerler, seyyar levha ayakları ve bekleme direkleri. Alan kapatma ve yaya yönlendirme için.",
+   "ask": "model kodu, uzunluk ya da ölçü, adet"
+  },
+  {
+   "slug": "trafik-aynasi",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Ayna"
+   ],
+   "name": "Trafik aynası",
+   "plural": "trafik aynaları",
+   "intro": "Kör nokta için konveks trafik aynaları, iç mekân aynaları ve araç altı kontrol aynası. Fabrika ve otopark çıkışları için.",
+   "ask": "model kodu, çap ve montaj yeri"
+  },
+  {
+   "slug": "reflektif-bant",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Reflektif-Bant"
+   ],
+   "name": "Reflektif bant",
+   "plural": "reflektif bantlar",
+   "intro": "Kırmızı-beyaz, sarı-siyah ve düz renk reflektif bantlar. Araç, kolon, rampa ve kapı kenarlarını işaretlemek için rulo halinde.",
+   "ask": "model kodu, renk, genişlik ve rulo adedi"
+  },
+  {
+   "slug": "yol-cizgi-boyasi",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Boya"
+   ],
+   "name": "Yol çizgi boyası",
+   "plural": "yol çizgi boyaları",
+   "intro": "Otopark ve tesis içi yol çizgisi için kova halinde yol boyaları.",
+   "ask": "renk, kova adedi ve uygulanacak zemin"
+  },
+  {
+   "slug": "hissedilebilir-yuzey",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Hissedilebilir-Yuzey"
+   ],
+   "name": "Hissedilebilir yüzey",
+   "plural": "hissedilebilir yüzeyler",
+   "intro": "Görme engelliler için uyarıcı ve yönlendirici kabartmalı yüzey plakaları, şeritleri ve tekil kabartmalar.",
+   "ask": "model kodu, metrekare ya da adet, zemin tipi"
+  },
+  {
+   "slug": "otopark-ekipmanlari",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Otopark"
+   ],
+   "name": "Otopark ekipmanları",
+   "plural": "otopark ekipmanları",
+   "intro": "Otopark babası, kilitli park bariyeri, çelik direkler ve otopark yönlendirme ürünleri.",
+   "ask": "model kodu, montaj zemini ve adet"
+  },
+  {
+   "slug": "kasis-ve-yol-ekipmani",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Akyol-Trafik/Yol-ve-Otopark"
+   ],
+   "name": "Kasis ve köşe koruyucu",
+   "plural": "kasisler",
+   "intro": "Kauçuk kasisler, tekerlek takozları, kolon ve köşe koruyucular, yol butonları. Otopark ve fabrika içi hız kontrolü için.",
+   "ask": "model kodu, uzunluk ya da metre, adet"
+  },
+  {
+   "slug": "trafik-guvenlik-urunleri",
+   "ana": "trafik-urunleri",
+   "src": [
+    "Kardelen/Trafik"
+   ],
+   "name": "Trafik güvenlik ürünleri",
+   "plural": "trafik güvenlik ürünleri",
+   "intro": "Esnek dikmeler, koniler, zincir setleri ve seyyar kasisler. Saha kapatma ve şerit ayırma için tamamlayıcı ürünler.",
+   "ask": "model kodu, boy ve adet"
+  },
+  {
+   "slug": "trafik-ve-isg-levhalari",
+   "ana": "isg-levhalari",
+   "src": [
+    "Akyol-Trafik/Levha"
+   ],
+   "name": "Trafik ve İSG levhaları",
+   "plural": "levhalar",
+   "intro": "Acil çıkış, uyarı, yasak ve zorunluluk levhaları ile trafik işaret levhaları. Sembol ve yazı içeriği işinize göre hazırlanır.",
+   "ask": "levha içeriği, ölçü, malzeme ve adet"
+  },
+  {
+   "slug": "islak-zemin-uyari-levhasi",
+   "ana": "isg-levhalari",
+   "src": [
+    "Akyol-Trafik/Uyari-Levhasi"
+   ],
+   "name": "Islak zemin uyarı levhası",
+   "plural": "ıslak zemin levhaları",
+   "intro": "Temizlik ve bakım sırasında kullanılan katlanır A tipi uyarı levhaları. Kaygan zemin uyarısı baskılı ya da boş olarak.",
+   "ask": "model kodu, baskı ve adet"
+  },
+  {
+   "slug": "yuksekte-calisma-ekipmanlari",
+   "ana": "yuksekte-calisma",
+   "src": [
+    "Kardelen/Yuksekte-Calisma"
+   ],
+   "name": "Emniyet kemeri ve lanyard",
+   "plural": "yüksekte çalışma ekipmanları",
+   "intro": "Paraşüt tipi emniyet kemerleri, şok emicili lanyardlar, karabinalar ve halat tutucular.",
+   "ask": "model kodu, adet ve kullanılacak sistem"
+  },
+  {
+   "slug": "saha-ekipmani",
+   "ana": "santiye-ve-saha",
+   "src": [
+    "Akyol-Trafik/Saha-Ekipmani"
+   ],
+   "name": "Saha ekipmanı",
+   "plural": "saha ekipmanları",
+   "intro": "Plastik ikaz zinciri ve bağlantı parçaları, kaymaz bant, dübel ve montaj malzemeleri.",
+   "ask": "model kodu, metre ya da adet"
+  },
+  {
+   "slug": "emici-ped-ve-yag-emici",
+   "ana": "santiye-ve-saha",
+   "src": [
+    "Kardelen/Emici-Malzemeler"
+   ],
+   "name": "Emici ped ve yağ emici",
+   "plural": "emici malzemeler",
+   "intro": "Yağ, kimyasal ve genel amaçlı emici pedler, rulolar, şişmeler ve yastıklar. Dökülme müdahale setleri için.",
+   "ask": "model kodu, emici tipi ve paket adedi"
+  },
+  {
+   "slug": "taktik-bot",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Bot-ve-Ayakkabi"
+   ],
+   "name": "Taktik bot ve ayakkabı",
+   "plural": "taktik botlar",
+   "intro": "Bej, kum ve kamuflaj renklerinde taktik botlar ve outdoor ayakkabılar.",
+   "ask": "model kodu, renk ve numara"
+  },
+  {
+   "slug": "taktik-canta",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Canta"
+   ],
+   "name": "Taktik çanta",
+   "plural": "taktik çantalar",
+   "intro": "Sırt çantaları, büyük hacimli kamp çantaları ve modüler ek çantalar.",
+   "ask": "model kodu, renk ve adet"
+  },
+  {
+   "slug": "taktik-kemer",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Kemer",
+    "Single-Sword-2026/Taktik-Kemer"
+   ],
+   "name": "Taktik kemer",
+   "plural": "taktik kemerler",
+   "intro": "Metal tokalı taktik kemerler ve fişeklikli teçhizat kemerleri.",
+   "ask": "model kodu, renk ve bel ölçüsü"
+  },
+  {
+   "slug": "kilif-ve-aparat",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Kilif-ve-Aparat"
+   ],
+   "name": "Kılıf ve aparat",
+   "plural": "kılıflar",
+   "intro": "Bel ve bacak tipi kılıflar, şarjör kılıfları ve bağlantı aparatları. Yetkili güvenlik personeli kullanımı için.",
+   "ask": "model kodu, uyumlu model ve adet"
+  },
+  {
+   "slug": "taktik-koruyucu-ekipman",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Koruyucu-Ekipman"
+   ],
+   "name": "Dizlik, kask ve koruyucu",
+   "plural": "taktik koruyucular",
+   "intro": "Diz ve dirsek koruyucular, tel yüz maskeleri ve taktik kasklar.",
+   "ask": "model kodu, renk ve adet"
+  },
+  {
+   "slug": "taktik-mont",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Mont"
+   ],
+   "name": "Taktik mont",
+   "plural": "taktik montlar",
+   "intro": "Siyah, haki ve kamuflaj renklerinde polar astarlı taktik montlar.",
+   "ask": "model kodu, renk ve beden"
+  },
+  {
+   "slug": "taktik-sapka-bere-ve-aksesuar",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Single-Sword-2026/Sapka",
+    "Single-Sword-2026/Giyim-Aksesuari",
+    "Single-Sword-2026/Aksesuar"
+   ],
+   "name": "Şapka, bere ve aksesuar",
+   "plural": "taktik aksesuarlar",
+   "intro": "Kamuflaj ve düz renk şapkalar, polar bereler, kar maskeleri, eldivenler ve kelepçe.",
+   "ask": "model kodu, renk ve adet"
+  },
+  {
+   "slug": "outdoor-mont-ve-ceket",
+   "ana": "outdoor-ve-taktik",
+   "src": [
+    "Outdoor-Mont"
+   ],
+   "name": "Outdoor mont ve ceket",
+   "plural": "outdoor montlar ve ceketler",
+   "intro": "Su geçirmez kapüşonlu montlar, softshell ceketler, hibrit ve polar ceketler ile kapüşonlu termal gömlek ceketler. Soğuk ve rüzgarlı havada saha, depo ve açık alanda çalışanlar için.",
+   "ask": "model kodu, renk ve beden dağılımı"
+  }
+ ]
+}
