@@ -126,3 +126,5 @@ header .logo i{transform:none;box-shadow:none;background:url(../gorseller/akyol-
 footer .logo i{transform:none;box-shadow:none;background:#fff url(../gorseller/akyol-amblem.webp) center/84% no-repeat;border-radius:.28em;width:2.4em;height:2em;margin:0 .42em 0 0;flex:none}
 /* Logo: "/ OUTDOOR" eki, TRAFİK ile aynı yazı biçimi */
 .logo b.logoek{margin-left:.28em}
+/* Logo iki satır: AKYOL İŞ GÜVENLİĞİ / İŞ ELBİSELERİ / OUTDOOR (Furkan, 23 Ara) */
+.logo{display:grid;grid-template-columns:auto auto 1fr;align-items:end;row-gap:.12em}.logo i{grid-row:1/3;align-self:center}.logo b.logoek{grid-column:2/4;grid-row:2;margin-left:0;font-size:.6em;letter-spacing:.01em;align-self:start}
