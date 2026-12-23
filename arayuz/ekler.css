@@ -124,3 +124,5 @@ header .logo i{transform:none;box-shadow:none;background:url(../gorseller/akyol-
 
 /* Alt bölümde (koyu zemin) Akyol amblemi, beyaz plaka üzerinde */
 footer .logo i{transform:none;box-shadow:none;background:#fff url(../gorseller/akyol-amblem.webp) center/84% no-repeat;border-radius:.28em;width:2.4em;height:2em;margin:0 .42em 0 0;flex:none}
+/* Logo: "/ OUTDOOR" eki, TRAFİK ile aynı yazı biçimi */
+.logo b.logoek{margin-left:.28em}
