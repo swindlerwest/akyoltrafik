@@ -3,7 +3,7 @@ Kullanım: python3 sayfa_uret.py <site_klasoru> [--yayin]
 --yayin verilmezse sayfalar noindex kalır (taslak). Yayına alırken --yayin ile yeniden üret.
 Girdi: gruplar.json (grup adları ve metinleri), urunler.json (gorsel_hazirla.py çıktısı),
 isteğe bağlı adlar.csv (kod;ad;aciklama) geldiğinde kartlarda model adı gösterilir."""
-import sys, os, json, html, urllib.parse, datetime, shutil
+import sys, os, re, json, html, urllib.parse, datetime, shutil
 
 SITE = sys.argv[1]
 YAYIN = '--yayin' in sys.argv
@@ -77,10 +77,15 @@ def header(R, cur=''):
 <button class="square" id="menu" aria-label="Menü" aria-expanded="false" aria-controls="nav">{ic('menu')}</button>
 </div></div></header>'''
 
+# Tıklama takibi: hesap numaraları arayuz/olcum-ayar.js içinde, izin penceresi ve olaylar arayuz/fiup-olcum.js içinde.
+# Ana sayfa (index.html) bu dosyadan üretilmez; oradaki bağlantılar elle aynı tutulur.
+CEREZ = '<a href="/cerez-politikasi/">Çerez metni</a> &nbsp;·&nbsp; <a href="#" data-cerez-ayarlari>Çerez ayarları</a>'
+OLCUM = '<script src="/arayuz/olcum-ayar.js?v=1"></script><script src="/arayuz/fiup-olcum.js?v=1"></script>'
+
 def footer(R):
-    return f'''<footer><div class="footbody wide"><div><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><p>İş giyimi, kişisel koruyucu donanım ve trafik ekipmanları.</p></div><div><strong>Ürünler</strong>{''.join(f'<a href="{R}urunler/{a["slug"]}/">{E(a["name"])}</a>' for a in ANALAR[:4])}</div><div><strong>Ankara</strong><a href="{R}bolge/ivedik-osb/">İvedik OSB</a><a href="{R}bolge/ostim/">OSTİM</a><a href="{R}bolge/sincan-osb/">Sincan OSB'ler</a><a href="{R}index.html#subelerimiz">Şubelerimiz</a></div><div><strong>İletişim</strong><a href="tel:{TEL}">{ic('phone')}{TELTXT}</a><a href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA} WhatsApp</a></div></div><div class="wide"><span><strong>Akyol Trafik</strong> &nbsp; / &nbsp; {'Ankara' if YAYIN else 'Taslak sürüm'}</span><span>Fi-Up Branding</span></div></footer>
-<a class="wafab" href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’tan yazın">{WA}<span>WhatsApp</span></a>
-</div><script src="{R}arayuz/statik.js"></script></body></html>'''
+    return f'''<footer><div class="footbody wide"><div><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><p>İş giyimi, kişisel koruyucu donanım ve trafik ekipmanları.</p></div><div><strong>Ürünler</strong>{''.join(f'<a href="{R}urunler/{a["slug"]}/">{E(a["name"])}</a>' for a in ANALAR[:4])}</div><div><strong>Ankara</strong><a href="{R}bolge/ivedik-osb/">İvedik OSB</a><a href="{R}bolge/ostim/">OSTİM</a><a href="{R}bolge/sincan-osb/">Sincan OSB'ler</a><a href="{R}index.html#subelerimiz">Şubelerimiz</a></div><div><strong>İletişim</strong><a href="tel:{TEL}">{ic('phone')}{TELTXT}</a><a href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA} WhatsApp</a></div></div><div class="wide"><span><strong>Akyol Trafik</strong> &nbsp; / &nbsp; {'Ankara' if YAYIN else 'Taslak sürüm'}</span><span class="cerezler">{CEREZ}</span><span>Fi-Up Branding</span></div></footer>
+<a class="wafab" data-bolum="Sabit WhatsApp" href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp’tan yazın">{WA}<span>WhatsApp</span></a>
+</div><script src="{R}arayuz/statik.js"></script>{OLCUM}</body></html>'''
 
 def crumb(R, parts):
     out = [f'<a href="{R}index.html">Ana sayfa</a>']
@@ -317,6 +322,40 @@ body = f'''<main><section class="wide sub catpage">{crumb(R, [(path, 'Ankara OSB
 </section></main>'''
 write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'bolge') + body + footer(R))
 pages.append(path)
+
+# --- Çerez aydınlatma metni
+R = '../'
+path = 'cerez-politikasi/'
+title = 'Çerez Aydınlatma Metni | Akyol Trafik'
+desc = 'akyoltrafik.com sitesinde kullanılan çerezler, amaçları ve seçiminizi nasıl değiştireceğiniz.'
+AYAR = open(os.path.join(SITE, 'arayuz', 'olcum-ayar.js'), encoding='utf-8').read()
+def arac(ad):  # numarası girilmiş araçlar metne yazılır, boş olanlar yazılmaz
+    e = re.search(ad + r":\s*'([^']*)'", AYAR)
+    return bool(e and e[1])
+satirlar = [('fiup_cerez_izni', 'Sitemiz', 'Çerez seçiminizi hatırlamak (zorunlu, tarayıcınızda saklanır)', '180 gün')]
+kim, tur = [], []
+if arac('ga4'): satirlar.append(('_ga, _ga_*', 'Google Analytics', 'Hangi sayfa ve butonların kullanıldığını ölçmek', '2 yıla kadar')); kim.append('Google')
+if arac('clarity'): satirlar.append(('_clck, _clsk', 'Microsoft Clarity', 'Tıklama haritası ve ziyaret kaydı', '1 yıla kadar')); kim.append('Microsoft')
+if kim: tur.append('ölçüm')
+if arac('metaPixel'): satirlar.append(('_fbp', 'Meta', 'Reklam sonucunu ölçmek ve ilgili reklam göstermek', '90 gün')); kim.append('Meta')
+if arac('googleAds'):
+    satirlar.append(('_gcl_*', 'Google Ads', 'Reklam sonucunu ölçmek', '90 gün'))
+    if 'Google' not in kim: kim.append('Google')
+if arac('metaPixel') or arac('googleAds'): tur.append('reklam')
+tur = ' ve '.join(tur) or 'ölçüm'
+turB = {'ö': 'Ö', 'r': 'R'}[tur[0]] + tur[1:]
+tablo = ''.join('<tr><th scope="row">' + E(a) + '</th>' + ''.join(f'<td>{E(x)}</td>' for x in kalan) + '</tr>' for a, *kalan in satirlar)
+ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld([(path, 'Çerez metni')])]}
+body = f'''<main><section class="wide sub catpage cerezmetni">{crumb(R, [(path, 'Çerez metni')])}
+<div class="pagehead"><div><h1>Çerez aydınlatma metni</h1><p class="lead">{turB} çerezlerini yalnızca izin verirseniz kullanırız. İzin vermemeniz siteyi kullanmanızı engellemez.</p><p><a class="btn primary" href="#" data-cerez-ayarlari>Çerez ayarlarını aç</a></p></div></div>
+<h2>Veri sorumlusu</h2><p>Akyol Trafik, {E(BRANCHES[0]["addr"])}, <a href="tel:{TEL}">{TELTXT}</a></p>
+<h2>Kullandığımız çerezler</h2><table><thead><tr><th scope="col">Çerez</th><th scope="col">Sağlayıcı</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead><tbody>{tablo}</tbody></table>
+<h2>Hukuki sebep ve toplama yöntemi</h2><p>{turB} çerezleri açık rızanıza dayanır. Bilgiler tarayıcınız üzerinden, otomatik yolla toplanır. Adınızı, telefonunuzu veya hazırladığınız teklif mesajını bu araçlara göndermeyiz.</p>
+<h2>Bilgilerin aktarılması</h2><p>İzin verirseniz {tur} bilgileri, bu hizmetleri sunan ve yurt dışında sunucuları bulunan şirketlere ({', '.join(kim)}) iletilir.</p>
+<h2>Seçiminizi değiştirmek</h2><p>Her sayfanın altındaki “Çerez ayarları” bağlantısıyla izninizi istediğiniz an geri alabilirsiniz. Geri aldığınızda {tur} çerezleri silinir.</p>
+<h2>Haklarınız</h2><p>6698 sayılı Kanun’un 11. maddesindeki haklarınız için yukarıdaki adres ve telefondan bize ulaşabilirsiniz.</p>
+</section></main>'''
+write(path + 'index.html', head(R, path, title, desc, ld) + header(R) + body + footer(R))
 
 # --- Panelin okuduğu ürün listesi
 katalog = {'ana': [{'slug': a['slug'], 'ad': a['name']} for a in G['ana']],

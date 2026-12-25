@@ -39,9 +39,9 @@ function hide(){if(modal.open)modal.close();body.classList.remove('lock');prior=
 modal.oncancel=e=>{e.preventDefault();hide()};
 modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)hide()}});
 function stepper(n,key='q'){
-  return '<div class="stepper"><button data-delta="-1" aria-label="Miktarı azalt">'+ic('minus')+'</button><input id="'+key+'" aria-label="Miktar" type="number" min="1" max="99999" inputmode="numeric" value="'+n+'"><button data-delta="1" aria-label="Miktarı artır">'+ic('plus')+'</button></div>'
+  return '<div class="stepper" data-olcum-yok><button data-delta="-1" aria-label="Miktarı azalt">'+ic('minus')+'</button><input id="'+key+'" aria-label="Miktar" type="number" min="1" max="99999" inputmode="numeric" value="'+n+'"><button data-delta="1" aria-label="Miktarı artır">'+ic('plus')+'</button></div>'
 }
-const quick=()=>'<div class="quick">'+[10,25,50,100].map(n=>'<button data-n="'+n+'">'+n+'</button>').join('')+'</div>';
+const quick=()=>'<div class="quick" data-olcum-yok>'+[10,25,50,100].map(n=>'<button data-n="'+n+'">'+n+'</button>').join('')+'</div>';
 let productId=0;
 function detail(id,fromScene=false){
   const p=products[id];productId=id;const color='';
@@ -158,7 +158,7 @@ function navigate(key,initial=false){
  home.hidden=key!=='index';sub.hidden=!home.hidden;
  if(home.hidden)sub.innerHTML=pageBody(key);
  if(!home.hidden)sub.innerHTML='';
- document.title=pageData[key][1]+' | Akyol Trafik';
+ document.title=pageData[key][1]+' | Akyol Trafik';sub.dataset.bolum=pageData[key][0];
  $('meta[name=description]').content=pageData[key][2];
  $$('header [data-page]').forEach(a=>a.dataset.page===key?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  shown=key;mountPage(key);links();
@@ -300,8 +300,8 @@ function bulk(idx){
 }
 let note='',storeChoice='';
 function review(){
- show(head('Teklif mesajı')+`<div class="inner review"><label class="field">Şube tercihi<select id="storeChoice"><option value="">Fark etmez</option><option>İvedik OSB · Yenimahalle</option><option>Ahi Evran OSB · Sincan</option></select></label><label class="field">Teklif notu<input id="note" maxlength="350" placeholder="Logo baskısı, teslimat yeri, tarih…"></label>
- <label class="field">Mesaj önizlemesi<textarea readonly id="message"></textarea></label><p class="muted">Mesaj ortak WhatsApp hattında açılır. Son kontrolü yapıp siz gönderirsiniz.</p><div class="reviewBtns"><button class="outline" data-do="copy">${ic('copy')}Kopyala</button><a id="sendWa" class="primary" rel="noopener noreferrer" target="_blank">${WA}WhatsApp’ta aç</a></div><button class="fill" data-do="cart" style="height:44px">Listeyi düzenle</button></div>`);
+ show(head('Teklif mesajı')+`<div class="inner review" data-clarity-mask="true"><label class="field">Şube tercihi<select id="storeChoice"><option value="">Fark etmez</option><option>İvedik OSB · Yenimahalle</option><option>Ahi Evran OSB · Sincan</option></select></label><label class="field">Teklif notu<input id="note" maxlength="350" placeholder="Logo baskısı, teslimat yeri, tarih…"></label>
+ <label class="field">Mesaj önizlemesi<textarea readonly id="message"></textarea></label><p class="muted">Mesaj ortak WhatsApp hattında açılır. Son kontrolü yapıp siz gönderirsiniz.</p><div class="reviewBtns"><button class="outline" data-do="copy">${ic('copy')}Kopyala</button><a id="sendWa" data-olcum="Hazır teklif mesajını WhatsApp’ta aç" class="primary" rel="noopener noreferrer" target="_blank">${WA}WhatsApp’ta aç</a></div><button class="fill" data-do="cart" style="height:44px">Listeyi düzenle</button></div>`);
  const compose=()=>{
  note=$('#note').value;storeChoice=$('#storeChoice').value;
  const txt='Merhaba Akyol Trafik,\n\nAşağıdaki ürünler için fiyat ve teslim tarihi öğrenebilir miyim?\n\n'+cart.map(lineText).join('\n')+(storeChoice?'\n\nŞube tercihi: '+storeChoice:'')+(note?'\nTalep: '+note:'')+'\n\nTeşekkürler.';
