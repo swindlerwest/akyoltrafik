@@ -2296,3 +2296,28 @@ U|S084-115|ss-153200051|Haki|Haki renk.|153.20.0051-HAK
 A|S084-116|ss-153200051|Farklı açıdan görünüm (haki)
 A|S084-117|ss-153200051|Farklı açıdan görünüm (haki)
 A|S073-072|ss-15304425|Yandan görünüm (siyah)
+# Outdoor mont ve ceket (Furkan WhatsApp, 23 Ara 2026). Görseller: /mnt/project-files/outdoor-gelen/kaynak/Outdoor-Mont (/tmp/urun/Outdoor-Mont sembolik bağlantısı gerekir)
+M|philly|Philly Su Geçirmez Kapüşonlu Outdoor Mont|aky-3307|Philly outdoor mont, poliüretan laminasyonlu %100 polyester dış kumaşıyla su geçirmez (yaklaşık 10.000 mm su sütunu) ve nefes alır; EN 343 sınıf 4 yağmur koruması sağlar. Isıyı geri yansıtan astarı soğukta vücut ısısını korur. Çıkarılabilir ve ayarlanabilir fırtına kapüşonu, çift kapaklı ön fermuar, su geçirmez fermuarlı göğüs ve alt cepler, koltuk altı havalandırma fermuarları, cırtlı ayarlanabilir manşetler ve önde-arkada reflektör biyeler bulunur. Dirsek ve etek kısmı aşınmaya karşı güçlendirilmiştir; servis fermuarı sayesinde firma logosu baskı veya nakışla işlenebilir. Yağmurlu ve rüzgarlı havada şantiye, saha, lojistik, kargo ve bakım ekipleri için kışlık su geçirmez iş montu. S–5XL beden.
+U|DUSEN:Outdoor-Mont/aky-3307-on.jpg|philly|Gri-Siyah|Gri gövde ve siyah güçlendirme panelleri kir göstermez, iş sahasında temiz ve profesyonel bir görünüm sağlar.
+A|DUSEN:Outdoor-Mont/aky-3307-arka.jpg|philly|Arkadan görünüm
+A|DUSEN:Outdoor-Mont/aky-3307-ic-yaka.jpg|philly|İç astar ve yaka
+A|DUSEN:Outdoor-Mont/aky-3307-fermuar.jpg|philly|Çift kapaklı ön fermuar
+M|hibrit-ceket|Hibrit Kapitone Softshell Outdoor Ceket|aky-3318|Hibrit outdoor ceket, kapitone dolgulu gövdeyi esnek örgü kollar ve yan panellerle birleştirir; sıcak tutarken hareket özgürlüğü sağlar. Dış kumaşı geri dönüştürülmüş polyester, 310 g/m²; kızılötesi ışığı ısıya çeviren dolgusu ile soğuk havada hafif ama sıcak bir katmandır. İki fermuarlı dış cep, bir göğüs cebi ve birden fazla iç cep bulunur; uyumlu su geçirmez montların içine ara katman olarak da giyilebilir. Teknisyen, saha mühendisi, depo ve lojistik personeli, kurye ve servis ekipleri için günlük kışlık iş ceketi. XS–5XL beden.
+U|DUSEN:Outdoor-Mont/aky-3318-on.jpg|hibrit-ceket|Siyah-Gri|Siyah kapitone gövde ve gri melanj örgü kollar modern, sportif bir iş kıyafeti görünümü verir.
+A|DUSEN:Outdoor-Mont/aky-3318-arka.jpg|hibrit-ceket|Arkadan görünüm
+A|DUSEN:Outdoor-Mont/aky-3318-yaka.jpg|hibrit-ceket|Yaka detayı
+M|skagen|Skagen Softshell Outdoor Mont|aky-4142|Skagen softshell mont, %94 polyester %6 elastan 320 g/m² softshell kumaştan üretilir; rüzgar geçirmez, su iticidir ve nefes alır. İçi yumuşak mikro polar astarlıdır, esnek kumaşı hareketi kısıtlamaz. Bir göğüs ve iki yan fermuarlı cep, cırtlı manşetler, çene korumalı yüksek yaka ve önde-arkada reflektör biyeler bulunur. Şantiye şefi, saha mühendisi, teknik servis, güvenlik ve depo personeli için soğuk ve rüzgarlı havada giyilen softshell iş montu; firma logosu nakış veya baskıyla işlenebilir. S–4XL beden.
+U|DUSEN:Outdoor-Mont/aky-4142-on.jpg|skagen|Lacivert-Siyah|Lacivert softshell mont, kurumsal personel kıyafetinde en çok tercih edilen renktir; logo baskısı belirgin durur.|aky-4142
+U|DUSEN:Outdoor-Mont/aky-4141-on.jpg|skagen|Siyah-Gri|Siyah gövde ve gri yan paneller kir göstermez; saha ve servis ekipleri için günlük kullanıma uygundur.|aky-4141
+A|DUSEN:Outdoor-Mont/aky-4142-arka.jpg|skagen|Arkadan görünüm (Lacivert-Siyah)
+A|DUSEN:Outdoor-Mont/aky-4141-arka.jpg|skagen|Arkadan görünüm (Siyah-Gri)
+M|maine|Maine Örgü Görünümlü Polar Outdoor Ceket|aky-3355|Maine ceket, örgü (triko) görünümlü dış yüzü ve mikro polar astarıyla çok sıcak tutar. TPU kaplamalı %100 polyester kumaşı (400 g/m²) rüzgarı keser, yaklaşık 2.000 mm su sütunuyla hafif yağmura dayanır ve nefes alır. Su geçirmez fermuarlı göğüs cebi, iki fermuarlı alt cep, astarda telefon cebi ve geniş iç cep, örme manşetler ve kol dikişlerinde reflektör biyeler bulunur. Kışın atölye, depo, saha ve açık alanda çalışanlar için şık bir polar iş ceketi; su geçirmez montların içine ara katman olarak da giyilebilir. S–5XL beden.
+U|DUSEN:Outdoor-Mont/aky-3355-on.jpg|maine|Gri Melanj-Siyah|Gri melanj örgü görünümü ve siyah paneller, iş dışında da giyilebilecek modern bir görünüm sunar.
+A|DUSEN:Outdoor-Mont/aky-3355-arka.jpg|maine|Arkadan görünüm
+A|DUSEN:Outdoor-Mont/aky-3355-cep.jpg|maine|Su geçirmez fermuarlı göğüs cebi
+A|DUSEN:Outdoor-Mont/aky-3355-ic-cep.jpg|maine|İç cepler
+M|williston|Williston Kapüşonlu Kareli Termal Gömlek Ceket|aky-4360|Williston termal gömlek ceket, %70 polyester %30 pamuk kareli oduncu kumaştan üretilir. Gövdesi ve ayarlanabilir kapüşonu peluş (sherpa) astarlı, kolları kolay giyilmesi için kaygan tafta astarlıdır. Ön fermuar, kapaklı iki göğüs cebi, iki el cebi ve bir iç cep bulunur; manşetler çıtçıtla ayarlanır. Soğuk havada saha, depo, orman, tarım ve atölyede çalışanlar için hem iş hem günlük kullanıma uygun kışlık kapüşonlu oduncu ceket. S–3XL beden.
+U|DUSEN:Outdoor-Mont/aky-4360-on.jpg|williston|Kırmızı-Lacivert Kareli|Kırmızı-lacivert kareli desen klasik oduncu görünümü verir, sahada ve günlük kullanımda kolay kombinlenir.|aky-4360
+U|DUSEN:Outdoor-Mont/aky-4361-on.jpg|williston|Mavi-Beyaz Kareli|Mavi-beyaz kareli desen daha açık ve ferah bir görünüm sunar.|aky-4361
+A|DUSEN:Outdoor-Mont/aky-4360-arka.jpg|williston|Arkadan görünüm (Kırmızı-Lacivert Kareli)
+A|DUSEN:Outdoor-Mont/aky-4361-arka.jpg|williston|Arkadan görünüm (Mavi-Beyaz Kareli)

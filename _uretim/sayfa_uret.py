@@ -70,7 +70,7 @@ def head(R, path, title, desc, ld, og_img='gorseller/saha.webp'):
 </head>'''
 
 def header(R, cur=''):
-    links = [('urunler/', ic('grid') + 'Ürünler', 'urunler'), ('index.html#subelerimiz', 'Şubelerimiz', ''), ('index.html#iletisim', 'İletişim', ''), ('index.html#hakkimizda', 'Hakkımızda', ''), ('index.html#is-guvenligi-mevzuati', 'İSG rehberi', ''), ('bolge/', 'Ankara OSB', 'bolge')]
+    links = [('urunler/', ic('grid') + 'Ürünler', 'urunler'), ('urunler/outdoor-ve-taktik/', 'Outdoor', 'outdoor'), ('index.html#subelerimiz', 'Şubelerimiz', ''), ('index.html#iletisim', 'İletişim', ''), ('index.html#hakkimizda', 'Hakkımızda', ''), ('index.html#is-guvenligi-mevzuati', 'İSG rehberi', ''), ('bolge/', 'Ankara OSB', 'bolge')]
     nav = ''.join(f'<a href="{R}{h}"{" aria-current=page" if k and k == cur else ""}>{t}</a>' for h, t, k in links)
     return f'''<body class="static"><div id="viewport"><header><div class="bar wide"><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><nav id="nav" aria-label="Ana menü">{nav}</nav><div class="tools">
 <a class="hdrcta" href="{wa('Merhaba, ürünleriniz için teklif almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA}<span>Teklif iste</span></a>
