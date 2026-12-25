@@ -1,15 +1,9 @@
 {
- "surum": 1,
+ "surum": 2,
  "urunler": {
   "p-f2109b53-47d3-404d-9e8a-bbd0e913d7ef": {
-   "surum": 1,
-   "ad": "Deneme ürünü",
-   "kod": "deneme-0001",
-   "grup": "is-yelegi",
-   "aciklama": "Panel denemesi için eklendi, birazdan silinecek.",
-   "bedenler": [
-    "M"
-   ],
+   "surum": 2,
+   "silindi": true,
    "renkler": [
     {
      "id": "d5f37385-821a-4ce2-a6c8-411a3ce7d158",
