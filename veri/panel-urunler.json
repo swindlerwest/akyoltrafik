@@ -1,0 +1,27 @@
+{
+ "surum": 1,
+ "urunler": {
+  "p-f2109b53-47d3-404d-9e8a-bbd0e913d7ef": {
+   "surum": 1,
+   "ad": "Deneme ürünü",
+   "kod": "deneme-0001",
+   "grup": "is-yelegi",
+   "aciklama": "Panel denemesi için eklendi, birazdan silinecek.",
+   "bedenler": [
+    "M"
+   ],
+   "renkler": [
+    {
+     "id": "d5f37385-821a-4ce2-a6c8-411a3ce7d158",
+     "slug": "deneme-urunu",
+     "renk": "Turuncu",
+     "kod": "",
+     "cumle": "",
+     "gorseller": [
+      "gorseller/panel/9e4748c2-5322-4f2a-af63-f19a3f55e5be.webp"
+     ]
+    }
+   ]
+  }
+ }
+}
