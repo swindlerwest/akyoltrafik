@@ -80,7 +80,7 @@ def header(R, cur=''):
 # Tıklama takibi: hesap numaraları arayuz/olcum-ayar.js içinde, izin penceresi ve olaylar arayuz/fiup-olcum.js içinde.
 # Ana sayfa (index.html) bu dosyadan üretilmez; oradaki bağlantılar elle aynı tutulur.
 CEREZ = '<a href="/cerez-politikasi/">Çerez metni</a> &nbsp;·&nbsp; <a href="#" data-cerez-ayarlari>Çerez ayarları</a>'
-OLCUM = '<script src="/arayuz/olcum-ayar.js?v=1"></script><script src="/arayuz/fiup-olcum.js?v=1"></script>'
+OLCUM = '<script src="/arayuz/olcum-ayar.js?v=2"></script><script src="/arayuz/fiup-olcum.js?v=2"></script>'
 
 def footer(R):
     return f'''<footer><div class="footbody wide"><div><a href="{R}index.html" class="logo" aria-label="Akyol Trafik, ana sayfa"><i></i><strong>AKYOL</strong><b>İŞ GÜVENLİĞİ</b><b class="logoek">İŞ ELBİSELERİ / OUTDOOR</b></a><p>İş giyimi, kişisel koruyucu donanım ve trafik ekipmanları.</p></div><div><strong>Ürünler</strong>{''.join(f'<a href="{R}urunler/{a["slug"]}/">{E(a["name"])}</a>' for a in ANALAR[:4])}</div><div><strong>Ankara</strong><a href="{R}bolge/ivedik-osb/">İvedik OSB</a><a href="{R}bolge/ostim/">OSTİM</a><a href="{R}bolge/sincan-osb/">Sincan OSB'ler</a><a href="{R}index.html#subelerimiz">Şubelerimiz</a></div><div><strong>İletişim</strong><a href="tel:{TEL}">{ic('phone')}{TELTXT}</a><a href="{wa('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener noreferrer">{WA} WhatsApp</a></div></div><div class="wide"><span><strong>Akyol Trafik</strong> &nbsp; / &nbsp; {'Ankara' if YAYIN else 'Taslak sürüm'}</span><span class="cerezler">{CEREZ}</span><span>Fi-Up Branding</span></div></footer>

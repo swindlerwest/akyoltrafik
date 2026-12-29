@@ -8,7 +8,7 @@
   // Üye paneli gibi kişisel veri gösteren sayfalarda hiç çalışma.
   if ((A.haricYollar || []).some(function (y) { return yol.indexOf(y) === 0; })) return;
 
-  var ANAHTAR = 'fiup_cerez_izni', SURUM = 1, GUN = 180;
+  var ANAHTAR = 'fiup_cerez_izni', SURUM = 2, GUN = 180;
   var olcumVar = !!(A.ga4 || A.clarity), reklamVar = !!(A.metaPixel || A.googleAds);
   var yuklu = {};
   var izin = { olcum: false, reklam: false };
