@@ -1,0 +1,349 @@
+{
+ "ana": {
+  "is-elbiseleri": {
+   "h1": "Ankara iş elbiseleri",
+   "title": "Ankara İş Elbiseleri ve İş Kıyafetleri | İvedik, Ostim, Sincan | Akyol Trafik",
+   "desc": "Ankara’da iş elbiseleri: iş pantolonu, mont, yelek, tulum, tişört, polar ve mesleki kıyafet. Logo baskı ve nakış, toptan ve perakende satış. İvedik OSB ve Sincan mağazaları.",
+   "bolum": [
+    {"h2": "Hangi iş kıyafetlerini bulabilirsiniz?", "p": [
+     "Ekibinizin ihtiyacı olan bütün parçaları tek yerden alabilirsiniz: [iş pantolonu](urunler/is-pantolonu/), [iş montu ve ceket](urunler/is-montu-ve-ceket/), [iş yeleği](urunler/is-yelegi/), [iş tulumu](urunler/is-tulumu/), [iş tişörtü ve polo yaka](urunler/is-tisortu-ve-polo/) ile [sweatshirt](urunler/is-sweatshirti/). Yol ve saha ekipleri için [reflektörlü ikaz yeleği](urunler/reflektorlu-ikaz-yelegi/) ve [reflektörlü mont](urunler/reflektorlu-mont-ve-yelek/) seçenekleri var.",
+     "Mutfak, sağlık, temizlik ve servis ekipleri için aşçı ceketi, önlük ve iş gömleği gibi modeller [mesleki giyim](urunler/mesleki-giyim/) grubunda yer alır."
+    ]},
+    {"h2": "Sektöre göre iş elbisesi seçimi", "liste": [
+     "İnşaat ve şantiye: cepli pantolon, reflektörlü yelek, su geçirmez parka",
+     "Fabrika ve atölye: gabardin pantolon ve mont takımı, iş tulumu, polar",
+     "Depo ve lojistik: softshell yelek, polo yaka tişört, ikaz yeleği",
+     "Teknik servis ve bakım: çok cepli pantolon, bahçıvan tulumu, sweatshirt",
+     "Mutfak, kafe ve otel: aşçı ceketi, bel önlüğü, garson kıyafeti",
+     "Güvenlik ve açık alan: kapüşonlu mont, termal içerikli pantolon, polar bere"
+    ]},
+    {"h2": "Logo baskı, nakış ve toplu sipariş", "p": [
+     "Firma logonuzu tişört, polo yaka, yelek, mont ve sweatshirt üzerine baskı ya da nakış olarak ekletebilirsiniz. Logonun yerini ve ölçüsünü siparişten önce birlikte netleştiririz. Ayrıntılar [logo baskılı iş elbisesi](hizmet/logo-baskili-is-elbisesi/) sayfasında.",
+     "Toplu alımda en hızlı yol beden listesidir. Örnek: 40 pantolon için 10 M, 15 L, 10 XL, 5 XXL. Yazlık ve kışlık takımı aynı mesajda sorabilirsiniz."
+    ]}
+   ],
+   "sss": [
+    ["Ankara’da iş elbiseleri nerede satılır?", "Yenimahalle İvedik OSB’deki Fora İş Merkezi mağazamızdan ve Sincan Ahi Evran OSB’deki Sinova İş Merkezi şubemizden alabilirsiniz. İki mağaza da hafta içi 08.30 – 19.00, cumartesi 08.30 – 15.00 arasında açıktır."],
+    ["İş elbisesi takım fiyatları ne kadar?", "Fiyat; model, kumaş, adet ve logo uygulamasına göre değişir. Beğendiğiniz modelin kodunu ve beden dağılımını WhatsApp’tan gönderin, güncel fiyatı iletelim."],
+    ["Tek parça da alabilir miyim?", "Evet. Toptan ve perakende satış yapıyoruz, tek parça için de mağazaya gelebilirsiniz."],
+    ["İş elbisesine logo bastırabilir miyim?", "Evet. Baskı veya nakış için logonuzu, uygulama yerini ve adedi iletin. Uygun yöntemi ürünün kumaşına göre öneririz."],
+    ["Bedenleri nasıl belirlemeliyim?", "Çalışan listenizi beden sayılarına göre gruplayın. Emin olmadığınız bedenler için ürünü mağazada görebilirsiniz, gelmeden önce stok durumunu sormanızı öneririz."]
+   ]
+  },
+  "kisisel-koruyucu-donanim": {
+   "h1": "Ankara iş güvenliği malzemeleri",
+   "title": "Ankara İş Güvenliği Malzemeleri ve KKD | İvedik, Ostim, Sincan | Akyol Trafik",
+   "desc": "Ankara’da iş güvenliği malzemeleri: baret, iş ayakkabısı, iş eldiveni, koruyucu gözlük, maske ve kulak koruyucu. Toptan ve perakende, İvedik OSB ve Sincan mağazaları.",
+   "bolum": [
+    {"h2": "Baştan ayağa koruyucu donanım", "liste": [
+     "Baş koruma: [baret](urunler/baret/), yedek iç takım ve çene kayışlı modeller",
+     "Göz koruma: [iş gözlüğü](urunler/is-gozlugu/), gözlük üstü model ve göz duşu",
+     "Kulak koruma: [kulaklık ve kulak tıkacı](urunler/kulak-koruma/)",
+     "Solunum koruma: [toz maskesi](urunler/toz-maskesi/), [gaz maskesi ve filtre](urunler/gaz-maskesi-ve-filtre/)",
+     "El koruma: [iş eldiveni](urunler/is-eldiveni/), kaynakçı, kesilmeye ve kimyasala karşı modeller",
+     "Ayak koruma: [iş ayakkabısı ve iş botu](urunler/is-ayakkabisi-ve-botu/)",
+     "Yüksekte çalışma: [emniyet kemeri, lanyard ve bağlantı ekipmanı](urunler/yuksekte-calisma-ekipmanlari/)"
+    ]},
+    {"h2": "İş ayakkabısında S1, S1P, S2 ve S3 ne demek?", "p": [
+     "S harfiyle başlayan kodlar ayakkabının koruma sınıfını gösterir ve hepsinde burun koruması vardır. S1 kuru ve kapalı alanlar içindir. S1P, S1’e delinmeye dirençli taban ekler. S2’de üst malzeme suya karşı dirençlidir. S3 ise suya direnci ve delinmeye dirençli tabanı bir arada sunar, bu yüzden şantiye gibi açık ve ıslak zeminli işlere uygundur.",
+     "Numara listenizi 41’den 3 çift, 42’den 6 çift gibi yazarsanız teklif tek seferde hazırlanır."
+    ]},
+    {"h2": "Toz maskesinde FFP1, FFP2 ve FFP3", "p": [
+     "Rakam büyüdükçe maskenin tuttuğu parçacık oranı artar. Hangi sınıfın gerektiğini iş yerinizin risk değerlendirmesi belirler. Sınıfı biliyorsanız mesajınıza yazın, bilmiyorsanız yapılan işi anlatın ve seçimi iş güvenliği uzmanınızla birlikte tamamlayın."
+    ]}
+   ],
+   "sss": [
+    ["Ankara’da iş güvenliği malzemeleri nerede satılır?", "Akyol Trafik’in İvedik OSB ve Sincan Ahi Evran OSB mağazalarında bulabilirsiniz. OSTİM’deki işletmeler için İvedik, Etimesgut ve Sincan’daki işletmeler için Ahi Evran mağazası daha yakındır."],
+    ["İş güvenliği malzemeleri nelerdir?", "Baret, koruyucu gözlük, kulak koruyucu, maske, iş eldiveni, iş ayakkabısı, reflektörlü yelek ve emniyet kemeri en sık kullanılan kişisel koruyucu donanımlardır. İkaz levhası, bariyer ve koni ise çevre güvenliği için kullanılır."],
+    ["Şantiye güvenlik malzemeleri nelerdir?", "Şantiyede baret, S3 sınıfı iş ayakkabısı, reflektörlü yelek, eldiven, gözlük ve yüksekte çalışılıyorsa emniyet kemeri kullanılır. Saha çevresi için uyarı levhası, ikaz şeridi, koni ve bariyer eklenir."],
+    ["Firmalara toptan satış yapıyor musunuz?", "Evet. Ürün, beden veya numara ve adet listenizi gönderin, tüm kalemleri tek teklifte toplayalım."],
+    ["Hangi ekipmanın gerektiğine kim karar verir?", "Gerekli donanımı işverenin yaptırdığı risk değerlendirmesi belirler. Biz listenizdeki özelliklere uyan ürünleri sunarız."]
+   ]
+  },
+  "trafik-urunleri": {
+   "h1": "Ankara trafik malzemeleri",
+   "title": "Ankara Trafik Malzemeleri | Koni, Delinatör, Bariyer, Kasis | Akyol Trafik",
+   "desc": "Ankara’da trafik malzemeleri: trafik konisi, delinatör, bariyer, hız kesici kasis, trafik aynası, solar flaşör ve otopark ekipmanları. İvedik OSB ve Sincan’dan toplu teklif alın.",
+   "bolum": [
+    {"h2": "Kullanım yerine göre trafik malzemeleri", "liste": [
+     "Yol çalışması: [trafik konisi ve duba](urunler/trafik-konisi-ve-duba/), [bariyer ve seyyar levha](urunler/bariyer-ve-seyyar-levha/), [ışıklı uyarı](urunler/isikli-uyari-ve-solar-levha/)",
+     "Şerit ve kavşak ayırma: [delinatör](urunler/delinator/) ve dubalı uyarı dikmesi",
+     "Otopark ve site: [otopark ekipmanları](urunler/otopark-ekipmanlari/), [trafik aynası](urunler/trafik-aynasi/), kilitli dikme",
+     "Fabrika ve depo içi: [kasis ve köşe koruyucu](urunler/kasis-ve-yol-ekipmani/), [reflektif bant](urunler/reflektif-bant/)",
+     "Engelsiz yaya yolu: [hissedilebilir yüzey](urunler/hissedilebilir-yuzey/)",
+     "Zemin işaretleme: [yol çizgi boyası](urunler/yol-cizgi-boyasi/)"
+    ]},
+    {"h2": "Koni ve delinatör boyu nasıl seçilir?", "p": [
+     "Kapalı otopark ve depo gibi yavaş alanlarda kısa boylar yeterli olabilir. Araçların hızlı geçtiği açık alanda daha yüksek, reflektörlü ve ağır tabanlı modeller daha iyi görünür ve yerinde durur. Kamu yolundaki çalışmalarda boy ve dizilim, onaylı trafik işaretleme projesine göre belirlenir.",
+     "Delinatör seçerken araçların üzerinden geçip geçmeyeceğini yazın. Üzerinden geçilen yerlerde esnek gövdeli modeller kullanılır."
+    ]},
+    {"h2": "Proje bazında teklif", "p": [
+     "Belediye, site yönetimi, inşaat ve lojistik firmaları için malzeme listesini tek teklifte topluyoruz. Alanın uzunluğunu, kullanım yerini ve adedi yazmanız yeterli. Elinizde proje çizimi varsa WhatsApp’tan gönderebilirsiniz."
+    ]}
+   ],
+   "sss": [
+    ["Ankara’da trafik malzemeleri nereden alınır?", "İvedik OSB’deki Fora İş Merkezi ve Sincan Ahi Evran OSB’deki Sinova İş Merkezi mağazalarımızdan alabilirsiniz. Koni, delinatör, bariyer, kasis ve levhayı aynı siparişte toplayabilirsiniz."],
+    ["Otopark için hangi malzemeler gerekir?", "Genellikle kolon köşe koruyucu, araç stoperi, trafik aynası, hız kesici kasis, yön levhası ve zemin bandı kullanılır. Araç sayısını ve kolon ölçüsünü yazarsanız listeyi birlikte çıkarırız."],
+    ["Trafik konisinin hangi boyları var?", "Farklı yüksekliklerde reflektörlü ve kauçuk tabanlı modeller bulunur. Ürün sayfalarındaki kodu göndererek stok sorabilirsiniz."],
+    ["Güneş enerjili uyarı lambası var mı?", "Evet. Solar flaşör ve solar uyarı levhaları ışıklı uyarı grubunda listelenir, elektrik hattı olmayan noktalarda kullanılır."]
+   ]
+  },
+  "isg-levhalari": {
+   "h1": "Ankara trafik levhası ve İSG levhaları",
+   "title": "Ankara Trafik Levhası ve İş Güvenliği Levhaları | Akyol Trafik",
+   "desc": "Ankara’da trafik levhası, iş güvenliği uyarı levhası, acil çıkış ve yangın yönlendirme levhası, otopark ve portatif uyarı levhası. Ölçü ve adet yazın, teklif alın.",
+   "bolum": [
+    {"h2": "Levha çeşitleri", "liste": [
+     "Trafik levhası: tehlike uyarı, tanzim, bilgi ve park levhaları",
+     "İş güvenliği levhası: uyarı, yasak ve zorunluluk işaretleri",
+     "Acil durum levhası: acil çıkış, kaçış yönü ve yangın ekipmanı",
+     "Otopark levhası: yön, engelli park yeri ve yükseklik uyarısı",
+     "[Islak zemin uyarı levhası](urunler/islak-zemin-uyari-levhasi/) ve portatif levhalar"
+    ]},
+    {"h2": "Doğru levhayı tarif etmek", "p": [
+     "Levhanın sembolünü veya üzerindeki yazıyı, ölçüsünü, malzemesini ve asılacağı yeri yazın. Direğe mi, duvara mı monte edileceğini belirtmeniz bağlantı parçasını doğru seçmemizi sağlar. Elinizde eski levhanın fotoğrafı varsa göndermeniz yeterli.",
+     "Firmanıza özel yazı veya yönlendirme gereken levhalar için de ölçü ve tasarım bilgisiyle teklif isteyebilirsiniz."
+    ]},
+    {"h2": "Trafik levhalarında renk ve biçim", "p": [
+     "Üçgen levhalar tehlikeyi haber verir. Yuvarlak levhalar yasak, kısıtlama veya zorunluluk bildirir. Dikdörtgen ve kare levhalar çoğunlukla bilgi verir. İş yerindeki güvenlik işaretlerinde kırmızı yasağı, sarı uyarıyı, mavi zorunluluğu, yeşil acil çıkışı gösterir."
+    ]}
+   ],
+   "sss": [
+    ["Trafik levhası ne kadar?", "Fiyat; ölçü, malzeme, reflektif yüzey tipi ve adede göre değişir. Levhanın adını veya fotoğrafını WhatsApp’tan gönderin, güncel fiyatı bildirelim."],
+    ["Tek levha alabilir miyim?", "Toptan ve perakende satış yapıyoruz. İhtiyacınız olan levhayı ve ölçüsünü yazın, stok durumunu bildirelim."],
+    ["Fabrikam için hangi levhalar gerekli?", "Gerekli işaretler risk değerlendirmesine göre belirlenir. Uzmanınızın hazırladığı listeyi gönderirseniz tüm levhaları aynı teklife ekleriz."],
+    ["Levhayla birlikte direk ve bağlantı parçası alabilir miyim?", "Montaj şeklini yazın, levhaya uygun direk ve bağlantı malzemesi için birlikte bilgi verelim."]
+   ]
+  },
+  "yuksekte-calisma": {
+   "h1": "Yüksekte çalışma ekipmanları Ankara",
+   "title": "Yüksekte Çalışma Ekipmanları Ankara | Emniyet Kemeri, Lanyard | Akyol Trafik",
+   "desc": "Ankara’da paraşüt tipi emniyet kemeri, şok emicili lanyard, karabina, halat ve düşüş durdurucu. İvedik OSB ve Sincan mağazalarından toplu teklif alın.",
+   "bolum": [
+    {"h2": "Bir düşüş durdurma takımında neler olur?", "liste": [
+     "Paraşüt tipi emniyet kemeri: vücudu saran ana parça",
+     "Şok emicili lanyard: kemeri bağlantı noktasına bağlar ve düşüş kuvvetini azaltır",
+     "Karabina ve kanca: bağlantı elemanları",
+     "Halat tutucu ve dikey yaşam hattı: tırmanışta kullanılan parçalar",
+     "Çene kayışlı [baret](urunler/baret/): yükseklikte başta kalması için"
+    ]},
+    {"h2": "Sipariş öncesi kontrol", "p": [
+     "Çalışma yüksekliğini, bağlantı noktasını ve yapılan işi yazın. Çatı, iskele, direk ve platform işlerinde gereken bağlantı parçası farklıdır. Kemer ve lanyardın birbirine uygunluğu üretici kılavuzundan kontrol edilir, son seçim teknik ekibinize aittir."
+    ]}
+   ],
+   "sss": [
+    ["Emniyet kemeri Ankara’da nereden alınır?", "İvedik OSB ve Sincan Ahi Evran OSB mağazalarımızdan alabilirsiniz. Gelmeden önce model kodunu gönderirseniz stok durumunu söyleriz."],
+    ["Tek kollu ve çift kollu lanyard farkı nedir?", "Çift kollu lanyard, yer değiştirirken bir kancanın hep bağlı kalmasını sağlar. Tek kollu model sabit noktada çalışırken kullanılır."],
+    ["Set halinde alabilir miyim?", "Kemer, lanyard, karabina ve bareti aynı teklifte isteyebilirsiniz. Kişi sayısını yazmanız yeterli."]
+   ]
+  },
+  "santiye-ve-saha": {
+   "h1": "Şantiye malzemeleri Ankara",
+   "title": "Şantiye Güvenlik ve Saha Malzemeleri Ankara | Akyol Trafik",
+   "desc": "Ankara’da şantiye güvenlik malzemeleri: ikaz zinciri, bağlantı elemanı, yağ ve kimyasal emici ped, kaymaz bant. İvedik OSB ve Sincan mağazalarından teklif alın.",
+   "bolum": [
+    {"h2": "Şantiyeyi kurarken eksik kalmasın", "liste": [
+     "Çevre güvenliği: ikaz şeridi, plastik zincir, [bariyer](urunler/bariyer-ve-seyyar-levha/), [trafik konisi](urunler/trafik-konisi-ve-duba/)",
+     "Uyarı ve yönlendirme: [İSG levhaları](urunler/isg-levhalari/) ve ışıklı uyarı",
+     "Dökülme müdahalesi: [yağ ve kimyasal emici ped](urunler/emici-ped-ve-yag-emici/)",
+     "Ekip donanımı: [baret, iş ayakkabısı, eldiven](urunler/kisisel-koruyucu-donanim/) ve [iş kıyafeti](urunler/is-elbiseleri/)",
+     "Montaj: dübel, vida ve [bağlantı elemanları](urunler/saha-ekipmani/)"
+    ]},
+    {"h2": "Tek listeyle teklif", "p": [
+     "Şantiyenin açılış listesini parça parça toplamak zaman alır. Kişi sayısını ve sahanın çevre uzunluğunu yazın, donanım, levha ve çevre güvenliği ürünlerini aynı teklifte görün."
+    ]}
+   ],
+   "sss": [
+    ["Yağ emici ped ile kimyasal emici ped aynı mı?", "Hayır. Yağ emici pedler suyu değil yağ ve yakıtı tutar. Kimyasal emici pedler asit ve benzeri sıvılar için üretilir. Dökülen maddeyi yazarsanız doğru grubu gösteririz."],
+    ["Şantiye için toplu teklif alabilir miyim?", "Evet. Kişi sayısını, beden ve numara dağılımını ve ihtiyacınız olan levhaları tek mesajda gönderin."]
+   ]
+  },
+  "outdoor-ve-taktik": {
+   "h1": "Outdoor ve taktik giyim Ankara",
+   "title": "Outdoor ve Taktik Giyim Ankara | Mont, Bot, Çanta | Akyol Trafik",
+   "desc": "Ankara’da outdoor mont, softshell ceket, taktik bot, taktik çanta ve kemer. İvedik OSB ve Sincan mağazalarından fiyat ve stok sorun.",
+   "bolum": [
+    {"h2": "Kimler için uygun?", "p": [
+     "Bu ürünler açık havada uzun süre çalışan saha ekipleri, güvenlik personeli, kampçılar ve doğa yürüyüşçüleri içindir. Yağışlı hava için [su geçirmez mont](urunler/outdoor-mont-ve-ceket/), uzun süre ayakta kalanlar için [taktik bot](urunler/taktik-bot/), ekipman taşımak için [taktik çanta](urunler/taktik-canta/) ve [kemer](urunler/taktik-kemer/) öne çıkar."
+    ]},
+    {"h2": "Softshell, polar ve su geçirmez mont farkı", "p": [
+     "Softshell rüzgârı keser ve hareketi kısıtlamaz. Polar ısı tutar, tek başına yağmurdan korumaz. Su geçirmez mont en dış katmandır. Soğuk ve yağışlı havada polar üzerine su geçirmez mont giymek en pratik düzendir."
+    ]}
+   ],
+   "sss": [
+    ["Outdoor ürünleri mağazada görebilir miyim?", "İvedik OSB ve Sincan mağazalarımıza gelebilirsiniz. Aradığınız beden için önceden stok sormanızı öneririz."],
+    ["Güvenlik ekibi için toplu alım yapabilir miyim?", "Evet. Beden ve numara listesini, istiyorsanız logo talebinizi ekleyerek gönderin."]
+   ]
+  }
+ },
+ "bolge": {
+  "ivedik-osb": {
+   "bolum": [
+    {"h2": "İvedik OSB’deki işlere göre ürünler", "liste": [
+     "Metal ve kaynak: kaynakçı eldiveni, gözlük, [iş ayakkabısı](urunler/is-ayakkabisi-ve-botu/)",
+     "Mobilya ve ahşap: [toz maskesi](urunler/toz-maskesi/), [kulak koruyucu](urunler/kulak-koruma/)",
+     "Makine ve CNC: kesilmeye dirençli [eldiven](urunler/is-eldiveni/), iş tulumu",
+     "Depo ve sevkiyat: ikaz yeleği, [köşe koruyucu](urunler/kasis-ve-yol-ekipmani/), trafik aynası"
+    ]}
+   ],
+   "sss": [
+    ["İvedik’te iş güvenliği malzemesi nereden alınır?", "Serhat Mahallesi 1354. Sokak’taki Fora İş Merkezi No: 138/60 adresinde merkez mağazamız var. Hafta içi 08.30 – 19.00, cumartesi 08.30 – 15.00 arasında açığız."],
+    ["İş ayakkabısını mağazada görebilir miyim?", "Evet. Numaranızın stokta olup olmadığını gelmeden önce telefonla sorabilirsiniz."]
+   ]
+  },
+  "ostim": {
+   "bolum": [
+    {"h2": "OSTİM’deki atölyeler için iş elbisesi ve donanım", "p": [
+     "Atölye ekibi için kullanışlı bir takım; dayanıklı bir [iş pantolonu](urunler/is-pantolonu/), mevsime göre [mont](urunler/is-montu-ve-ceket/) veya [yelek](urunler/is-yelegi/) ve korumalı iş ayakkabısından oluşur. Firma logosu eklemek isterseniz [logo baskılı iş elbisesi](hizmet/logo-baskili-is-elbisesi/) sayfasına bakın.",
+     "Aylık sarf ürünleri olan eldiven, maske ve kulak tıkacını kutu adediyle yazarsanız düzenli alım için tek liste hazırlarız."
+    ]}
+   ],
+   "sss": [
+    ["Ostim iş elbiseleri nerede satılır?", "OSTİM’e komşu İvedik OSB’deki Fora İş Merkezi mağazamızda iş pantolonu, mont, yelek, tulum ve tişört bulabilirsiniz."],
+    ["OSTİM’den mağazanıza nasıl gelirim?", "Sayfadaki “Yol tarifi al” düğmesi sizi doğrudan Fora İş Merkezi’ne götürür. Mağaza İvedik OSB tarafında, Serhat Mahallesi 1354. Sokak’tadır."]
+   ]
+  },
+  "sincan-osb": {
+   "bolum": [
+    {"h2": "Fabrikalar için toplu tedarik", "p": [
+     "Vardiyalı çalışan fabrikalarda kıyafet ve ayakkabı yenilemesi aynı döneme denk gelir. Çalışan listesini beden ve numaraya göre gönderin, iş elbisesi, iş ayakkabısı ve eldiveni tek teklifte toplayalım. Fabrika içi yaya ve forklift yolları için [reflektif bant](urunler/reflektif-bant/), ayna ve köşe koruyucu da ekleyebilirsiniz."
+    ]}
+   ],
+   "sss": [
+    ["Sincan OSB’ye en yakın mağazanız hangisi?", "Ahi Evran OSB Mahallesi, Sinova İş Merkezi No: 4/39’daki Sincan şubemiz."],
+    ["Fabrikamız için numune görebilir miyiz?", "Ürünleri Sincan şubemizde yerinde inceleyebilirsiniz. İncelemek istediğiniz modelleri önceden yazarsanız hazır bulunup bulunmadığını bildiririz."]
+   ]
+  },
+  "ahi-evran-osb": {
+   "bolum": [
+    {"h2": "Şubemizde neler sorabilirsiniz?", "p": [
+     "İş elbisesi, [baret](urunler/baret/), iş ayakkabısı, reflektörlü yelek, [İSG levhası](urunler/isg-levhalari/) ve [trafik malzemesi](urunler/trafik-urunleri/) için aynı noktadan bilgi alabilirsiniz. Stokta olmayan modeller için tedarik süresini bildiririz."
+    ]}
+   ],
+   "sss": [
+    ["Ahi Evran OSB mağazanız cumartesi açık mı?", "Evet, cumartesi 08.30 – 15.00 arasında açığız. Pazar günü kapalıyız."]
+   ]
+  }
+ },
+ "bolge_yeni": [
+  {"slug": "sincan", "name": "Sincan", "h1": "Sincan iş elbiseleri ve iş güvenliği malzemeleri", "yakin": 1,
+   "title": "Sincan İş Elbiseleri ve İş Güvenliği Malzemeleri | Akyol Trafik",
+   "desc": "Sincan’da iş elbisesi, iş ayakkabısı, baret, eldiven ve reflektörlü yelek. Ahi Evran OSB Sinova İş Merkezi’ndeki mağazamızda toptan ve perakende satış.",
+   "p": ["Sincan’da iş elbisesi ve iş güvenliği malzemesi arayanlar için mağazamız Ahi Evran OSB Mahallesi’ndeki Sinova İş Merkezi’nde. Tek bir iş botu da alabilirsiniz, bütün ekibin kıyafetini de.",
+         "Merkez mahalleler, Yenikent ve Temelli yönündeki şantiyeler, küçük sanayi siteleri ve organize sanayi bölgelerindeki firmalar için iş kıyafeti, koruyucu donanım, levha ve trafik ürünlerini bir arada sunuyoruz."],
+   "gruplar": ["is-pantolonu", "is-montu-ve-ceket", "is-ayakkabisi-ve-botu", "reflektorlu-ikaz-yelegi", "baret", "is-eldiveni"],
+   "bolum": [
+    {"h2": "Sincan mağazamızda neler var?", "liste": [
+     "Pantolon ve mont takımı, kışlık parka ve polar",
+     "Korumalı [iş ayakkabısı ve iş botu](urunler/is-ayakkabisi-ve-botu/)",
+     "Firma logolu tişört, polo yaka ve yelek ([logo baskı ve nakış](hizmet/logo-baskili-is-elbisesi/))",
+     "Şantiye için baret, eldiven, ikaz yeleği ve [uyarı levhası](urunler/isg-levhalari/)"
+    ]},
+    {"h2": "Esnafa ve firmalara toptan satış", "p": [
+     "Küçük atölyeden fabrikaya kadar beden ve numara listesiyle teklif hazırlıyoruz. Ayrıntılar [toptan iş güvenliği malzemeleri](hizmet/toptan-is-guvenligi-malzemeleri/) sayfasında."
+    ]}
+   ],
+   "sss": [
+    ["Ankara Sincan’da iş elbiseleri nerede satılır?", "Akyol Trafik Sincan şubesi, Ahi Evran OSB Mahallesi Sinova İş Merkezi No: 4/39 adresindedir. İş pantolonu, mont, yelek, tulum, tişört ve iş ayakkabısı bulabilirsiniz."],
+    ["Sincan mağazanız hangi saatlerde açık?", "Pazartesi – cuma 08.30 – 19.00, cumartesi 08.30 – 15.00 arasında açığız. Pazar günü kapalıyız."],
+    ["Bireysel müşteriye satış var mı?", "Evet, perakende satış da yapıyoruz. Tek parça ürün için mağazamıza gelebilirsiniz."]
+   ]},
+  {"slug": "etimesgut", "name": "Etimesgut", "h1": "Etimesgut iş elbiseleri ve iş güvenliği malzemeleri", "yakin": 1,
+   "title": "Etimesgut İş Elbiseleri ve İş Güvenliği Malzemeleri | Akyol Trafik",
+   "desc": "Etimesgut, Eryaman, Elvankent ve Şaşmaz’daki işletmeler için iş elbisesi, iş ayakkabısı ve koruyucu donanım. En yakın mağazamız Sincan Ahi Evran OSB’de.",
+   "p": ["Etimesgut, Eryaman, Elvankent ve Bağlıca’daki işletmeler için en yakın mağazamız Sincan Ahi Evran OSB’dedir. Şaşmaz Oto Sanayi tarafındaki servisler İvedik OSB mağazamızı da kullanabilir.",
+         "Oto servis, site yönetimi, inşaat, market ve depo ekipleri için iş kıyafeti ve koruyucu ürünleri tek mesajla sorabilirsiniz."],
+   "gruplar": ["is-tulumu", "is-tisortu-ve-polo", "is-ayakkabisi-ve-botu", "is-eldiveni", "mesleki-giyim", "otopark-ekipmanlari"],
+   "bolum": [
+    {"h2": "Oto servis ve tamirhaneler", "p": [
+     "Servis ekipleri için [iş tulumu](urunler/is-tulumu/), bahçıvan tulumu, yağa karşı [kaplamalı eldiven](urunler/is-eldiveni/) ve kaymaya dirençli iş ayakkabısı öne çıkar. Yere dökülen yağ için [emici ped](urunler/emici-ped-ve-yag-emici/) ekleyebilirsiniz."
+    ]},
+    {"h2": "Site ve toplu konut yönetimleri", "p": [
+     "Otopark için trafik aynası, kolon köşe koruyucu, kasis ve dikme; güvenlik ve temizlik personeli için kıyafet taleplerinizi aynı teklifte toplayabilirsiniz."
+    ]}
+   ],
+   "sss": [
+    ["Etimesgut’ta mağazanız var mı?", "Etimesgut’ta ayrı bir mağazamız yok. En yakın noktamız Sincan Ahi Evran OSB’deki Sinova İş Merkezi, ikinci mağazamız İvedik OSB’dedir."],
+    ["Etimesgut’tan sipariş vermek için ne yapmalıyım?", "Ürün kodlarını, beden veya numaraları ve adedi WhatsApp’tan gönderin. Fiyatı ve stok durumunu bildirelim, size yakın mağazayı birlikte seçelim."]
+   ]},
+  {"slug": "yenimahalle", "name": "Yenimahalle", "h1": "Yenimahalle iş elbiseleri ve iş güvenliği malzemeleri", "yakin": 0,
+   "title": "Yenimahalle İş Elbiseleri ve İş Güvenliği Malzemeleri | Akyol Trafik",
+   "desc": "Yenimahalle’de iş elbisesi, KKD ve trafik malzemesi. Merkez mağazamız Serhat Mahallesi Fora İş Merkezi’nde; Batıkent, Macunköy, Demetevler, OSTİM ve İvedik’e yakın.",
+   "p": ["Merkez mağazamız Yenimahalle’de, Serhat Mahallesi 1354. Sokak’taki Fora İş Merkezi’nde. Batıkent, Macunköy, Demetevler, OSTİM ve İvedik’ten gelenler ürünleri yerinde görüp alabilir.",
+         "Mağazamızda iş kıyafeti, koruyucu donanım, trafik malzemesi ve outdoor ürünleri bir aradadır."],
+   "gruplar": ["is-montu-ve-ceket", "is-yelegi", "is-ayakkabisi-ve-botu", "outdoor-mont-ve-ceket", "trafik-konisi-ve-duba", "trafik-ve-isg-levhalari"],
+   "bolum": [
+    {"h2": "Mağazaya gelmeden önce", "p": [
+     "İncelemek istediğiniz modelin kodunu WhatsApp’tan yazın. Bedeniniz veya numaranız mağazada varsa ayıralım, yoksa diğer şubemizi ve tedarik süresini kontrol edelim."
+    ]},
+    {"h2": "Yenimahalle’deki işletmeler için ürün grupları", "liste": [
+     "Atölyeler için [koruyucu donanım](urunler/kisisel-koruyucu-donanim/)",
+     "Ofis ve saha personeli için logolu [polo yaka ve tişört](urunler/is-tisortu-ve-polo/)",
+     "Site ve iş merkezleri için [otopark ekipmanları](urunler/otopark-ekipmanlari/)",
+     "Hafta sonu ve doğa için [outdoor mont ve ceket](urunler/outdoor-mont-ve-ceket/)"
+    ]}
+   ],
+   "sss": [
+    ["Yenimahalle mağazanız nerede?", "Serhat Mahallesi, 1354. Sokak No: 138/60, Fora İş Merkezi. Sayfadaki yol tarifi düğmesi haritayı açar."],
+    ["Ürünleri görmeden sipariş verebilir miyim?", "Evet. Ürün sayfasındaki kodu gönderin, renk ve beden bilgisini yazışarak netleştirelim."]
+   ]}
+ ],
+ "hizmet": [
+  {"slug": "logo-baskili-is-elbisesi", "name": "Logo baskılı iş elbisesi", "h1": "Ankara logo baskılı iş elbisesi",
+   "title": "Ankara Logo Baskılı İş Elbisesi | Baskı ve Nakış | Akyol Trafik",
+   "desc": "Ankara’da firma logolu iş elbisesi: tişört, polo yaka, sweatshirt, yelek, mont ve polar üzerine baskı veya nakış. Adet ve beden listesiyle teklif alın.",
+   "p": ["Firma adınızı ve logonuzu iş kıyafetine ekletin, ekibiniz sahada tek bakışta tanınsın. Ürünü katalogdan seçin, logonuzu gönderin, uygulama yerini birlikte belirleyelim.",
+         "Tişört, polo yaka, sweatshirt, yelek, mont, polar ve reflektörlü yelek için baskı ya da nakış isteyebilirsiniz."],
+   "cta": "Logo baskılı iş elbisesi için teklif almak istiyorum.",
+   "gruplar": ["is-tisortu-ve-polo", "is-sweatshirti", "is-yelegi", "is-montu-ve-ceket", "reflektorlu-ikaz-yelegi", "mesleki-giyim"],
+   "bolum": [
+    {"h2": "Baskı mı, nakış mı?", "p": [
+     "Nakış, logoyu iplikle işler. Mont, polar ve polo yakada küçük göğüs logosu için sık tercih edilir. Baskı ise ince kumaşlara ve sırt gibi geniş alanlara uygundur, renk geçişli logolarda da iyi sonuç verir. Kumaş ve logo ölçüsüne göre hangisinin uygun olduğunu siparişten önce söyleriz."
+    ]},
+    {"h2": "Teklif için dört bilgi", "liste": [
+     "Ürün kodu ve rengi",
+     "Beden dağılımı ve toplam adet",
+     "Logo dosyası (tercihen PDF, SVG veya yüksek çözünürlüklü görsel)",
+     "Uygulama yeri: sol göğüs, sırt, kol veya cep üstü"
+    ]},
+    {"h2": "Hangi firmalar için uygun?", "p": [
+     "İnşaat ve taahhüt firmaları, üretim atölyeleri, teknik servisler, lojistik, temizlik ve yemek firmaları, site yönetimleri ve güvenlik ekipleri. Baretin üzerine logo isteğinizi de [baret](urunler/baret/) kodlarıyla birlikte sorabilirsiniz."
+    ]}
+   ],
+   "sss": [
+    ["En az kaç adet sipariş vermeliyim?", "Alt sınır ürüne ve uygulama yöntemine göre değişir. Adedinizi yazın, uygun yöntemi ve koşulu bildirelim."],
+    ["Logolu ürünler ne zaman hazır olur?", "Süre; adet, stok durumu ve uygulama yöntemine göre belirlenir. Tarih sizin için önemliyse mesajınıza yazın, teklifte belirtelim."],
+    ["Logosuz iş elbisesi de alabilir miyim?", "Evet. Katalogdaki bütün iş kıyafetleri logosuz olarak da satılır."],
+    ["Elimdeki kıyafete logo yaptırabilir miyim?", "Kumaşın uygunluğuna bakmak gerekir. Ürünün fotoğrafını gönderin, mümkün olup olmadığını söyleyelim."]
+   ]},
+  {"slug": "toptan-is-guvenligi-malzemeleri", "name": "Toptan ve kurumsal satış", "h1": "Ankara toptan iş güvenliği malzemeleri ve iş elbisesi",
+   "title": "Ankara Toptan İş Güvenliği Malzemeleri ve İş Elbisesi | Akyol Trafik",
+   "desc": "Ankara’da firmalara toptan iş elbisesi, iş ayakkabısı, KKD ve trafik malzemesi. Beden, numara ve adet listenizi gönderin, tek teklif alın. İvedik OSB ve Sincan.",
+   "p": ["Satın alma sorumluları için iş elbisesi, iş ayakkabısı, koruyucu donanım, levha ve trafik malzemesini tek teklifte topluyoruz. Ayrı ayrı tedarikçi aramanız gerekmez.",
+         "Fabrika, şantiye, belediye, okul, hastane, otel ve site yönetimleri için liste üzerinden çalışıyoruz."],
+   "cta": "Firmamız için toptan teklif almak istiyorum.",
+   "gruplar": ["is-pantolonu", "is-ayakkabisi-ve-botu", "is-eldiveni", "baret", "trafik-konisi-ve-duba", "trafik-ve-isg-levhalari"],
+   "bolum": [
+    {"h2": "Teklif nasıl hazırlanıyor?", "liste": [
+     "Listenizi gönderin: ürün kodu, renk, beden veya numara, adet",
+     "Stok ve fiyatı kontrol edelim, eşdeğer model gerekiyorsa önerelim",
+     "Teklifi onaylayın, teslim alacağınız mağazayı seçin"
+    ]},
+    {"h2": "Tek listede toplanabilen ürünler", "liste": [
+     "[İş elbiseleri](urunler/is-elbiseleri/) ve [logo uygulaması](hizmet/logo-baskili-is-elbisesi/)",
+     "[Baret, eldiven, gözlük, maske ve iş ayakkabısı](urunler/kisisel-koruyucu-donanim/)",
+     "[Trafik malzemeleri](urunler/trafik-urunleri/) ve [levhalar](urunler/isg-levhalari/)",
+     "[Yüksekte çalışma ekipmanları](urunler/yuksekte-calisma/)",
+     "[Şantiye ve saha malzemeleri](urunler/santiye-ve-saha/)"
+    ]},
+    {"h2": "Örnek sipariş mesajı", "p": [
+     "“25 kişilik ekip için iş pantolonu (5 M, 10 L, 7 XL, 3 XXL), aynı sayıda reflektörlü yelek, 25 çift S3 iş ayakkabısı (41: 4, 42: 8, 43: 7, 44: 6), 25 baret beyaz. Sincan mağazasından teslim almak istiyoruz.”"
+    ]}
+   ],
+   "sss": [
+    ["Toptan fiyat için kaç adet almalıyım?", "Fiyat ürün grubuna ve toplam listeye göre belirlenir. Listenizi gönderin, adede göre fiyat verelim."],
+    ["Teklifi ne kadar sürede alırım?", "Süre, listedeki kalem sayısına ve stok kontrolüne göre değişir. Çalışma saatlerimiz hafta içi 08.30 – 19.00, cumartesi 08.30 – 15.00."],
+    ["Siparişi hangi mağazadan teslim alabilirim?", "İvedik OSB’deki merkezden veya Sincan Ahi Evran OSB şubesinden teslim alabilirsiniz. Teklif isterken tercih ettiğiniz mağazayı yazın."]
+   ]}
+ ]
+}

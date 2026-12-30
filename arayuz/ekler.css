@@ -134,3 +134,4 @@ footer .cerezler a{color:inherit;text-decoration:underline;text-underline-offset
 .cerezmetni table{width:100%;max-width:860px;border-collapse:collapse;font-size:.95rem}
 .cerezmetni th,.cerezmetni td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
 @media (max-width:600px){.cerezmetni thead{display:none}.cerezmetni table,.cerezmetni tbody,.cerezmetni tr,.cerezmetni th,.cerezmetni td{display:block}.cerezmetni tr{padding:12px 0;border-bottom:1px solid var(--rule)}.cerezmetni th,.cerezmetni td{padding:0;border:0}}
+.bilgi{margin:clamp(10px,1cqw,20px) 0 0}.bilgi h2{font-size:clamp(1.3rem,1.8cqw,1.9rem);letter-spacing:-.035em;margin:clamp(24px,2.4cqw,42px) 0 10px}.bilgi p{max-width:75ch;line-height:1.6;margin:0 0 12px}.bilgi ul{max-width:75ch;margin:0 0 12px;padding-left:20px;line-height:1.7}.bilgi a{text-decoration:underline}

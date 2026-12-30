@@ -9,6 +9,7 @@ SITE = sys.argv[1]
 YAYIN = '--yayin' in sys.argv
 ARAC = os.path.dirname(os.path.abspath(__file__))
 G = json.load(open(os.path.join(ARAC, 'gruplar.json'), encoding='utf-8'))
+IC_METIN = json.load(open(os.path.join(ARAC, 'icerik.json'), encoding='utf-8'))  # ana kategori, bölge ve hizmet sayfası metinleri
 U = json.load(open(os.path.join(ARAC, 'urunler.json'), encoding='utf-8'))
 ADLAR = {}
 if os.path.exists(os.path.join(ARAC, 'adlar.csv')):
@@ -144,6 +145,17 @@ def faq_block(items):
 def faq_ld(items):
     return {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in items]}
 
+def zengin(R, t):  # metindeki [yazı](yol/) biçimini site içi bağlantıya çevirir
+    return re.sub(r'\[([^\]]+)\]\(([^)]+)\)', lambda m: f'<a href="{R}{m[2]}">{m[1]}</a>', E(t))
+
+def bilgi(R, bolumler):
+    if not bolumler: return ''
+    out = ''
+    for b in bolumler:
+        out += f'<h2>{E(b["h2"])}</h2>' + ''.join(f'<p>{zengin(R, x)}</p>' for x in b.get('p', []))
+        if b.get('liste'): out += '<ul>' + ''.join(f'<li>{zengin(R, x)}</li>' for x in b['liste']) + '</ul>'
+    return f'<section class="bilgi">{out}</section>'
+
 pages = []
 # --- Grup sayfaları
 for i, g in enumerate(GR):
@@ -239,15 +251,19 @@ for a in ANALAR:
     path = f'urunler/{a["slug"]}/'
     gs = [g for g in GR if g['ana'] == a['slug']]
     total = sum(count(g['slug']) for g in gs)
-    title = f'{a["name"]} Ankara | İvedik OSB ve Sincan | Akyol Trafik'
-    desc = f'{a["caption"]}. Ankara İvedik OSB, OSTİM ve Sincan’daki mağazalarımızdan {total} ürün için toplu teklif alın.'
+    ek = IC_METIN['ana'].get(a['slug'], {})
+    sss = [tuple(x) for x in ek.get('sss', [])]
+    title = ek.get('title') or f'{a["name"]} Ankara | İvedik OSB ve Sincan | Akyol Trafik'
+    desc = ek.get('desc') or f'{a["caption"]}. Ankara İvedik OSB, OSTİM ve Sincan’daki mağazalarımızdan {total} ürün için toplu teklif alın.'
     parts = [('urunler/', 'Ürünler'), (path, a['name'])]
-    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts)]}
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'CollectionPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts)] + ([faq_ld(sss)] if sss else [])}
     body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
-<div class="pagehead"><div><h1>{E(a["name"])}</h1><p class="lead">{E(a["intro"])}</p><p class="geo">Yenimahalle İvedik OSB ve Sincan Ahi Evran OSB mağazalarımız OSTİM, Sincan 1. OSB ve Başkent OSB’deki işletmelere yakındır.</p></div>
+<div class="pagehead"><div><h1>{E(ek.get("h1") or a["name"])}</h1><p class="lead">{E(a["intro"])}</p><p class="geo">Yenimahalle İvedik OSB ve Sincan Ahi Evran OSB mağazalarımız OSTİM, Sincan 1. OSB ve Başkent OSB’deki işletmelere yakındır.</p></div>
 <aside class="quote"><strong>{total} ürün</strong><p>{len(gs)} ürün grubunda. Model kodlarıyla tek mesajda teklif isteyin.</p><a class="btn primary" href="{wa(f"Merhaba, {a['name'].lower()} için teklif almak istiyorum.")}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a></aside></div>
 <div class="families">{"".join(family(R, f"urunler/{g['slug']}/", g["name"], g["intro"].split(".")[0], cover(g), count(g["slug"])) for g in gs)}</div>
+{bilgi(R, ek.get('bolum'))}
 <section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+{faq_block(sss) if sss else ''}
 </section></main>'''
     write(path + 'index.html', head(R, path, title, desc, ld, cover(gs[0])) + header(R, 'urunler') + body + footer(R))
     pages.append(path)
@@ -291,20 +307,25 @@ BOLGE = [
   'gruplar': ['trafik-ve-isg-levhalari', 'islak-zemin-uyari-levhasi', 'emici-ped-ve-yag-emici', 'is-tisortu-ve-polo', 'baret', 'reflektorlu-ikaz-yelegi']},
 ]
 GS = {g['slug']: g for g in GR}
+for b in BOLGE: b.update(IC_METIN['bolge'].get(b['slug'], {}))
+BOLGE += IC_METIN['bolge_yeni']
 for b in BOLGE:
     R = '../../'
     path = f'bolge/{b["slug"]}/'
     br = BRANCHES[b['yakin']]
-    title = f'{b["h1"]} | Akyol Trafik Ankara'
-    desc = b['p'][0][:150].rsplit(' ', 1)[0] + '.'
+    sss = [tuple(x) for x in b.get('sss', [])]
+    title = b.get('title') or f'{b["h1"]} | Akyol Trafik Ankara'
+    desc = b.get('desc') or b['p'][0][:150].rsplit(' ', 1)[0] + '.'
     parts = [('bolge/', 'Ankara OSB'), (path, b['name'])]
-    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts), store_ld()[b['yakin']]]}
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts), store_ld()[b['yakin']]] + ([faq_ld(sss)] if sss else [])}
     body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
 <div class="pagehead"><div><h1>{E(b["h1"])}</h1>{"".join(f'<p class="lead">{E(x)}</p>' for x in b["p"])}</div>
 <aside class="quote"><strong>{E(br["title"])}</strong><p>{E(br["addr"])}</p><a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination={br["lat"]},{br["lon"]}" target="_blank" rel="noopener noreferrer">{ic("nav")}Yol tarifi al</a><a class="btn" href="tel:{TEL}">{ic("phone")}{TELTXT}</a></aside></div>
 <div class="khead"><h2>{E(b["name"])} için sık istenenler</h2><a class="textlink" href="{R}urunler/">Tüm ürünler {ic("arrow")}</a></div>
 <div class="families">{"".join(family(R, f"urunler/{s}/", GS[s]["name"], GS[s]["intro"].split(".")[0], cover(GS[s]), count(s)) for s in b["gruplar"] if s in GS)}</div>
+{bilgi(R, b.get('bolum'))}
 <section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+{faq_block(sss) if sss else ''}
 </section></main>'''
     write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'bolge') + body + footer(R))
     pages.append(path)
@@ -322,6 +343,28 @@ body = f'''<main><section class="wide sub catpage">{crumb(R, [(path, 'Ankara OSB
 </section></main>'''
 write(path + 'index.html', head(R, path, title, desc, ld) + header(R, 'bolge') + body + footer(R))
 pages.append(path)
+
+# --- Hizmet sayfaları (logo baskı, toptan satış)
+for h in IC_METIN['hizmet']:
+    R = '../../'
+    path = f'hizmet/{h["slug"]}/'
+    sss = [tuple(x) for x in h.get('sss', [])]
+    parts = [(path, h['name'])]
+    ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': h['title'], 'description': h['desc'], 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld(parts)] + store_ld() + ([faq_ld(sss)] if sss else [])}
+    body = f'''<main><section class="wide sub catpage">{crumb(R, parts)}
+<div class="pagehead"><div><h1>{E(h["h1"])}</h1>{"".join(f'<p class="lead">{E(x)}</p>' for x in h["p"])}</div>
+<aside class="quote"><strong>Teklif isteyin</strong><p>Ürün kodu, beden ve adet listesini tek mesajda gönderin.</p><a class="btn primary" href="{wa('Merhaba, ' + h['cta'][0].lower() + h['cta'][1:])}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a><a class="btn" href="tel:{TEL}">{ic("phone")}{TELTXT}</a></aside></div>
+{bilgi(R, h.get('bolum'))}
+<div class="khead"><h2>Bu iş için sık istenen gruplar</h2><a class="textlink" href="{R}urunler/">Tüm ürünler {ic("arrow")}</a></div>
+<div class="families">{"".join(family(R, f"urunler/{s}/", GS[s]["name"], GS[s]["intro"].split(".")[0], cover(GS[s]), count(s)) for s in h["gruplar"] if s in GS)}</div>
+<section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
+{faq_block(sss) if sss else ''}
+</section></main>'''
+    write(path + 'index.html', head(R, path, h['title'], h['desc'], ld) + header(R) + body + footer(R))
+    pages.append(path)
+
+# --- Google profilindeki eski /ana/ bağlantısı ana sayfaya gider
+write('ana/index.html', '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Akyol Trafik</title><link rel="canonical" href="https://www.akyoltrafik.com/"><meta http-equiv="refresh" content="0; url=/"><meta name="robots" content="noindex,follow"></head><body><a href="/">Akyol Trafik ana sayfasına gidin.</a></body></html>\n')
 
 # --- Çerez aydınlatma metni
 R = '../'
