@@ -1901,6 +1901,12 @@
 "h": 600
 },
 {
+"code": "K205-434",
+"img": "gorseller/urun/is-eldiveni/is-eldiveni-k205-434.webp",
+"w": 600,
+"h": 600
+},
+{
 "code": "K242-552",
 "img": "gorseller/urun/baret/baret-k242-552.webp",
 "w": 600,
@@ -2286,12 +2292,6 @@
 }
 ],
 "is-eldiveni": [
-{
-"code": "K205-434",
-"img": "gorseller/urun/is-eldiveni/is-eldiveni-k205-434.webp",
-"w": 600,
-"h": 600
-},
 {
 "code": "K208-435",
 "img": "gorseller/urun/is-eldiveni/is-eldiveni-k208-435.webp",
