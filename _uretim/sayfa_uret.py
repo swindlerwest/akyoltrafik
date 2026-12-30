@@ -355,7 +355,7 @@ for h in IC_METIN['hizmet']:
 <div class="pagehead"><div><h1>{E(h["h1"])}</h1>{"".join(f'<p class="lead">{E(x)}</p>' for x in h["p"])}</div>
 <aside class="quote"><strong>Teklif isteyin</strong><p>Ürün kodu, beden ve adet listesini tek mesajda gönderin.</p><a class="btn primary" href="{wa('Merhaba, ' + h['cta'][0].lower() + h['cta'][1:])}" target="_blank" rel="noopener noreferrer">{WA}WhatsApp’tan teklif iste</a><a class="btn" href="tel:{TEL}">{ic("phone")}{TELTXT}</a></aside></div>
 {bilgi(R, h.get('bolum'))}
-<div class="khead"><h2>Bu iş için sık istenen gruplar</h2><a class="textlink" href="{R}urunler/">Tüm ürünler {ic("arrow")}</a></div>
+<div class="khead"><h2>İlgili ürün grupları</h2><a class="textlink" href="{R}urunler/">Tüm ürünler {ic("arrow")}</a></div>
 <div class="families">{"".join(family(R, f"urunler/{s}/", GS[s]["name"], GS[s]["intro"].split(".")[0], cover(GS[s]), count(s)) for s in h["gruplar"] if s in GS)}</div>
 <section class="branches"><div class="khead"><h2>Mağazalarımız</h2></div>{branch_cards()}</section>
 {faq_block(sss) if sss else ''}
