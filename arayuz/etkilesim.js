@@ -145,7 +145,7 @@ window.addEventListener('resize',()=>{if(window.innerWidth<=650&&!preview.hidden
 
 const home=$('#home'), sub=$('#subpage'), standalone=body.dataset.mode==='single', original=body.dataset.key;
 function links(){
-  if(standalone)$$('a[data-page]').forEach(a=>a.setAttribute('href','#'+a.dataset.page));
+  if(standalone)$$('a[data-page]').forEach(a=>a.setAttribute('href',pageHref(a.dataset.page)));
 }
 function pageKey(){
   const key=location.hash.slice(1);

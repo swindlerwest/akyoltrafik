@@ -718,7 +718,7 @@ const whatsapp=s=>'https://wa.me/905337067067?text='+encodeURIComponent(s||'Merh
 const directions=b=>'https://www.google.com/maps/dir/?api=1&destination='+b.lat+','+b.lon;
 const official=['https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6331.htm',...['18540','18829'].map(k=>'https://www.mevzuat.gov.tr/File/GeneratePdf?mevzuatNo='+k+'&mevzuatTertip=5&mevzuatTur=KurumVeKurulusYonetmeligi')];
 const pageData={
-index:['Ana sayfa','Ankara İş Güvenliği, İş Elbiseleri ve Trafik Malzemeleri','Ankara İvedik ve Sincan’da baret, reflektörlü yelek, iş ayakkabısı ve trafik ekipmanları. Ürünleri seçip toplu teklif listesi oluşturun.'],
+index:['Ana sayfa','Ankara İş Güvenliği, İş Elbiseleri ve Trafik Malzemeleri','Ankara’da iş elbiseleri, iş güvenliği malzemeleri ve trafik malzemeleri. İvedik OSB ve Sincan mağazalarında toptan ve perakende satış, logo baskı, adrese teslimat.'],
 subelerimiz:['Şubelerimiz','Ankara Şubeleri | İvedik OSB ve Sincan','Akyol Trafik Yenimahalle Fora İş Merkezi ve Sincan Sinova İş Merkezi adresleri, konumları ve yol tarifi.'],
 iletisim:['İletişim','İletişim | Telefon, WhatsApp ve Çalışma Saatleri','Akyol Trafik Ankara için 0533 706 70 67 numarasından arayın veya WhatsApp ile fiyat ve stok bilgisi isteyin.'],
 hakkimizda:['Hakkımızda','Hakkımızda | Ankara’da Kurumsal Tedarik','Akyol Trafik’in Ankara’daki toptan ve perakende satış noktalarını, kurumsal iş kıyafeti ve saha malzemesi seçeneklerini keşfedin.'],
@@ -726,7 +726,10 @@ hakkimizda:['Hakkımızda','Hakkımızda | Ankara’da Kurumsal Tedarik','Akyol 
 'ankara-is-guvenligi':['Ankara','Ankara İş Güvenliği Malzemeleri ve İş Elbiseleri','Sincan OSB ve İvedik OSB’de iş güvenliği ekipmanı, fosforlu yelek, iş botu, trafik levhası ve duba için şube seçin ve teklif isteyin.']};
 info.forEach(p=>pageData[p.slug]=[p.title,p.title+' | Ankara',p.short+' Ankara İvedik ve Sincan mağazaları için fiyat ve stok bilgisi isteyin.']);
 const menuKeys=Object.keys(pageData).slice(1,6);
-const navlink=(key,label='',cls='')=>`<a class="${cls}" href="#${key}" data-page="${key}">${label||pageData[key][0]}</a>`;
+// Ayrı sayfası olan ekranlar: bağlantı gerçek adresi gösterir, tıklayınca teklif listesi silinmesin diye sayfa içinde açılır
+const ayriSayfa={iletisim:'/iletisim/',hakkimizda:'/hakkimizda/','is-guvenligi-mevzuati':'/is-guvenligi-rehberi/'};
+const pageHref=key=>ayriSayfa[key]||'#'+key;
+const navlink=(key,label='',cls='')=>`<a class="${cls}" href="${pageHref(key)}" data-page="${key}">${label||pageData[key][0]}</a>`;
 const ext=(url,label,cl='')=>`<a class="${cl}" href="${url.replaceAll('&','&amp;')}" target="_blank" rel="noopener noreferrer">${label}</a>`;
 const smallTitle=label=>`<div class="eyebrow"><i></i>${label}</div>`;
 const catalogLink=()=>`<button class="primary" data-open="catalog">${ic('layout-grid')}Ürünleri incele</button>`;
