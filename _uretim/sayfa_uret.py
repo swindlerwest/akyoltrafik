@@ -80,7 +80,7 @@ def header(R, cur=''):
 
 # Tıklama takibi: hesap numaraları arayuz/olcum-ayar.js içinde, izin penceresi ve olaylar arayuz/fiup-olcum.js içinde.
 # Ana sayfa (index.html) bu dosyadan üretilmez; oradaki bağlantılar elle aynı tutulur.
-CEREZ = '<a href="/cerez-politikasi/">Çerez metni</a> &nbsp;·&nbsp; <a href="#" data-cerez-ayarlari>Çerez ayarları</a>'
+CEREZ = '<a href="/kvkk-aydinlatma-metni/">KVKK metni</a> &nbsp;·&nbsp; <a href="/cerez-politikasi/">Çerez metni</a> &nbsp;·&nbsp; <a href="#" data-cerez-ayarlari>Çerez ayarları</a>'
 OLCUM = '<script src="/arayuz/olcum-ayar.js?v=2"></script><script src="/arayuz/fiup-olcum.js?v=2"></script>'
 
 def footer(R):
@@ -366,8 +366,48 @@ for h in IC_METIN['hizmet']:
 # --- Google profilindeki eski /ana/ bağlantısı ana sayfaya gider
 write('ana/index.html', '<!doctype html><html lang="tr"><head><meta charset="utf-8"><title>Akyol Trafik</title><link rel="canonical" href="https://www.akyoltrafik.com/"><meta http-equiv="refresh" content="0; url=/"><meta name="robots" content="noindex,follow"></head><body><a href="/">Akyol Trafik ana sayfasına gidin.</a></body></html>\n')
 
-# --- Çerez aydınlatma metni
+# --- KVKK ve çerez aydınlatma metinleri
 R = '../'
+UNVAN = ''  # Firmanın resmî ünvanı. Boşken yalnızca "Akyol Trafik" yazılır; gelince buraya girilir ve sayfalar yeniden üretilir.
+EPOSTA = 'akyoltrafik06@gmail.com'
+EPOSTA_A = f'<a href="mailto:{EPOSTA}">{EPOSTA}</a>'
+SORUMLU = f'<p>{E(UNVAN) + " (Akyol Trafik)" if UNVAN else "Akyol Trafik"}, {E(BRANCHES[0]["addr"])}<br><a href="tel:{TEL}">{TELTXT}</a>, {EPOSTA_A}</p>'
+def yasal_ld(path, title, desc, ad):
+    return {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld([(path, ad)])]}
+
+path = 'kvkk-aydinlatma-metni/'
+title = 'KVKK Aydınlatma Metni | Akyol Trafik'
+desc = 'Akyol Trafik’ten teklif istediğinizde veya alışveriş yaptığınızda hangi kişisel bilgilerinizin, neden ve nasıl kullanıldığı.'
+KVKK_SUTUN = ('Bilgi', 'Amaç', 'Hukuki sebep')
+KVKK_SATIR = [
+ ('Adınız, telefonunuz, e-postanız veya sosyal medya adınız, firmanızın adı, mesajınız', 'Sorunuzu yanıtlamak, fiyat ve stok bilgisi vermek, teklif hazırlamak', 'Sözleşmenin kurulması için gerekli olması (md.\u00a05/2-c). Çalıştığınız firma adına yazıyorsanız bu talebi yanıtlamaktaki meşru menfaatimiz (md.\u00a05/2-f)'),
+ ('Ürün, beden ve adet listeniz, baskı veya nakış için gönderdiğiniz logo ve yazı', 'Siparişinizi hazırlamak', 'Sözleşmenin yerine getirilmesi (md.\u00a05/2-c)'),
+ ('Teslimat veya montaj adresi, orada görüşülecek kişinin adı ve telefonu', 'Ürünü ulaştırmak, levha montajı veya yol çizgisi işini yapmak', 'Sözleşmenin yerine getirilmesi (md.\u00a05/2-c). Görüşülecek kişi başkasıysa teslimatı veya işi tamamlamaktaki meşru menfaatimiz (md.\u00a05/2-f)'),
+ ('Fatura ve ödeme bilgileri', 'Fatura düzenlemek, yasal kayıtları tutmak', 'Hukuki yükümlülük (md.\u00a05/2-ç)'),
+ ('Yazışma, teklif ve sipariş kayıtları', 'Anlaşmazlık olursa haklarımızı korumak', 'Bir hakkın kurulması, kullanılması veya korunması (md.\u00a05/2-e)'),
+ ('IP adresi, tarayıcı bilgisi, ziyaret zamanı', 'Siteyi güvenli biçimde yayında tutmak', 'Meşru menfaat (md.\u00a05/2-f)'),
+]
+kvkk_tablo = ''.join(f'<tr><th scope="row">{E(a)}</th>' + ''.join(f'<td data-b="{b}">{E(x)}</td>' for b, x in zip(KVKK_SUTUN[1:], kalan)) + '</tr>' for a, *kalan in KVKK_SATIR)
+body = f'''<main><section class="wide sub catpage cerezmetni">{crumb(R, [(path, 'KVKK metni')])}
+<div class="pagehead"><div><h1>KVKK aydınlatma metni</h1><p class="lead">Bize yazdığınızda, bizi aradığınızda veya bizden alışveriş yaptığınızda hangi bilgilerinizi neden kullandığımızı anlatır.</p></div></div>
+<h2>Veri sorumlusu</h2>{SORUMLU}
+<h2>Hangi bilgileri, neden kullanıyoruz?</h2><p>Hukuki sebepler 6698 sayılı Kişisel Verilerin Korunması Kanunu’na (KVKK) göre yazılmıştır.</p><table><thead><tr>{''.join(f'<th scope="col">{x}</th>' for x in KVKK_SUTUN)}</tr></thead><tbody>{kvkk_tablo}</tbody></table>
+<p>Ölçüm ve reklam çerezleri yalnızca izin verirseniz çalışır. Ayrıntısı <a href="/cerez-politikasi/">çerez aydınlatma metninde</a> yazar.</p>
+<h2>Bilgilerinizi nasıl alıyoruz?</h2><p>Telefon, WhatsApp, e-posta ve Instagram mesajlarınızla veya mağazalarımızda doğrudan sizden ya da sizi yetkili kişi olarak bildiren firmanızdan alırız. IP adresi ve tarayıcı bilgisi, siteyi açtığınızda otomatik olarak kaydedilir.</p><p>Sitede üyelik ve ödeme yoktur. Teklif listeniz tarayıcınızda hazırlanır, siz WhatsApp’ta göndermeden bize ulaşmaz.</p>
+<h2>Kimlere aktarılır?</h2><p>Bilgilerinizi aşağıdaki alıcılara, yalnızca yanında yazan amaçla aktarırız:</p><ul>
+<li><strong>Meta (WhatsApp ve Instagram):</strong> bize bu uygulamalardan yazarsanız mesajınız onların sisteminden geçer.</li>
+<li><strong>Google:</strong> e-posta hizmetimizi sağlar.</li>
+<li><strong>GitHub:</strong> siteyi barındırır, güvenlik için ziyaretçilerin IP adresini kaydeder.</li>
+<li><strong>Kargo ve taşıma firmaları:</strong> siparişinizi adresinize ulaştırmak için.</li>
+<li><strong>Muhasebe hizmeti aldığımız kişi veya firmalar:</strong> fatura ve muhasebe kayıtları için.</li>
+<li><strong>Vergi idaresi ve yetkili kamu kurumları:</strong> kanunun zorunlu kıldığı durumlarda.</li></ul>
+<p>Meta, Google ve GitHub’ın sunucuları yurt dışında da bulunduğundan bu hizmetlerden geçen bilgiler yurt dışına aktarılır. Mesajınızın bu uygulamalardan geçmesini istemiyorsanız bizi telefonla arayabilir veya mağazalarımıza gelebilirsiniz.</p>
+<h2>Ne kadar saklıyoruz?</h2><p>Bilgilerinizi yukarıdaki amaçlar için gerekli olduğu sürece, fatura ve ticari kayıtları kanunların istediği süre boyunca saklarız. Süre dolunca sileriz veya yok ederiz.</p>
+<h2>Haklarınız</h2><p>Kanun’un 11. maddesindeki haklarınız için, örneğin bilgilerinizi öğrenmek, düzelttirmek veya sildirmek üzere, {EPOSTA_A} adresine veya yukarıdaki adrese yazılı olarak başvurabilirsiniz. Adınızı, talebinizi ve size ulaşabileceğimiz bir adresi yazın; kimliğinizi doğrulamak için ek bilgi isteyebiliriz. En geç 30 gün içinde yanıtlarız. Yanıtımız yeterli gelmezse Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz.</p>
+<p class="muted">Son güncelleme: 30 Aralık 2026</p>
+</section></main>'''
+write(path + 'index.html', head(R, path, title, desc, yasal_ld(path, title, desc, 'KVKK metni')) + header(R) + body + footer(R))
+
 path = 'cerez-politikasi/'
 title = 'Çerez Aydınlatma Metni | Akyol Trafik'
 desc = 'akyoltrafik.com sitesinde kullanılan çerezler, amaçları ve seçiminizi nasıl değiştireceğiniz.'
@@ -388,15 +428,15 @@ if arac('metaPixel') or arac('googleAds'): tur.append('reklam')
 tur = ' ve '.join(tur) or 'ölçüm'
 turB = {'ö': 'Ö', 'r': 'R'}[tur[0]] + tur[1:]
 tablo = ''.join('<tr><th scope="row">' + E(a) + '</th>' + ''.join(f'<td>{E(x)}</td>' for x in kalan) + '</tr>' for a, *kalan in satirlar)
-ld = {'@context': 'https://schema.org', '@graph': [{'@type': 'WebPage', 'name': title, 'description': desc, 'url': DOMAIN + '/' + path, 'inLanguage': 'tr-TR'}, crumb_ld([(path, 'Çerez metni')])]}
+ld = yasal_ld(path, title, desc, 'Çerez metni')
 body = f'''<main><section class="wide sub catpage cerezmetni">{crumb(R, [(path, 'Çerez metni')])}
 <div class="pagehead"><div><h1>Çerez aydınlatma metni</h1><p class="lead">{turB} çerezlerini yalnızca izin verirseniz kullanırız. İzin vermemeniz siteyi kullanmanızı engellemez.</p><p><a class="btn primary" href="#" data-cerez-ayarlari>Çerez ayarlarını aç</a></p></div></div>
-<h2>Veri sorumlusu</h2><p>Akyol Trafik, {E(BRANCHES[0]["addr"])}, <a href="tel:{TEL}">{TELTXT}</a></p>
+<h2>Veri sorumlusu</h2>{SORUMLU}
 <h2>Kullandığımız çerezler</h2><table><thead><tr><th scope="col">Çerez</th><th scope="col">Sağlayıcı</th><th scope="col">Amaç</th><th scope="col">Süre</th></tr></thead><tbody>{tablo}</tbody></table>
 <h2>Hukuki sebep ve toplama yöntemi</h2><p>{turB} çerezleri açık rızanıza dayanır. Bilgiler tarayıcınız üzerinden, otomatik yolla toplanır. Adınızı, telefonunuzu veya hazırladığınız teklif mesajını bu araçlara göndermeyiz.</p>
 <h2>Bilgilerin aktarılması</h2><p>İzin verirseniz {tur} bilgileri, bu hizmetleri sunan ve yurt dışında sunucuları bulunan şirketlere ({', '.join(kim)}) iletilir.</p>
 <h2>Seçiminizi değiştirmek</h2><p>Her sayfanın altındaki “Çerez ayarları” bağlantısıyla izninizi istediğiniz an geri alabilirsiniz. Geri aldığınızda {tur} çerezleri silinir.</p>
-<h2>Haklarınız</h2><p>6698 sayılı Kanun’un 11. maddesindeki haklarınız için yukarıdaki adres ve telefondan bize ulaşabilirsiniz.</p>
+<h2>Haklarınız</h2><p>6698 sayılı Kanun’un 11. maddesindeki haklarınız için {EPOSTA_A} adresine yazabilir, yukarıdaki adres ve telefondan bize ulaşabilirsiniz. Bize ilettiğiniz diğer bilgileri nasıl kullandığımız <a href="/kvkk-aydinlatma-metni/">KVKK aydınlatma metninde</a> yazar.</p>
 </section></main>'''
 write(path + 'index.html', head(R, path, title, desc, ld) + header(R) + body + footer(R))
 
